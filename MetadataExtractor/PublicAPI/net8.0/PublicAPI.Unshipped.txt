@@ -519,3 +519,510 @@ MetadataExtractor.Formats.Exif.Makernotes.ReconyxHyperFire4KMakernoteDescriptor.
 const MetadataExtractor.Formats.QuickTime.QuickTimeMetadataHeaderDirectory.TagSubtitle = 37 -> int
 const MetadataExtractor.Formats.QuickTime.QuickTimeMetadataHeaderDirectory.TagCategory = 38 -> int
 const MetadataExtractor.Formats.QuickTime.QuickTimeMetadataHeaderDirectory.TagMood = 39 -> int
+*REMOVED*const MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDirectory.TagDataDump = 766 -> int
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDescriptor.GetAEApertureStepsDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDescriptor.GetAEBXvDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDescriptor.GetAEErrorDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDescriptor.GetAEExposureTimeDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDescriptor.GetAEMeteringMode2Description() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDescriptor.GetAEMeteringModeDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDescriptor.GetAEMinExposureTimeDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDescriptor.GetAEProgramModeDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDescriptor.GetAEWhiteBalanceDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDescriptor.GetAEXvDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDescriptor.GetFlashExposureCompSetDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDescriptor.GetLevelIndicatorDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDescriptor.GetSceneModeDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDescriptor.PentaxAEInfoDescriptor(MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDirectory.PentaxAEInfoDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoDescriptor.GetAFCSensitivityDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoDescriptor.GetAFIntegrationTimeDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoDescriptor.GetAFPointNamesDescription(int tagType) -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoDescriptor.GetAFPointValuesDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoDescriptor.PentaxAFInfoDescriptor(MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoDirectory.PentaxAFInfoDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoK3IIIDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoK3IIIDescriptor.GetAFAreasDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoK3IIIDescriptor.GetAFSelectionModeDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoK3IIIDescriptor.GetSizeDescription(int tagType) -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoK3IIIDescriptor.PentaxAFInfoK3IIIDescriptor(MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoK3IIIDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoK3IIIDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoK3IIIDirectory.PentaxAFInfoK3IIIDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAfPointInfoDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAfPointInfoDescriptor.PentaxAfPointInfoDescriptor(MetadataExtractor.Formats.Exif.Makernotes.PentaxAfPointInfoDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAfPointInfoDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAfPointInfoDirectory.PentaxAfPointInfoDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAwbInfoDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAwbInfoDescriptor.PentaxAwbInfoDescriptor(MetadataExtractor.Formats.Exif.Makernotes.PentaxAwbInfoDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAwbInfoDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxAwbInfoDirectory.PentaxAwbInfoDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxBatteryInfoDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.PentaxBatteryInfoDescriptor.GetBodyBatteryStateDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxBatteryInfoDescriptor.GetPowerAvailableDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxBatteryInfoDescriptor.PentaxBatteryInfoDescriptor(MetadataExtractor.Formats.Exif.Makernotes.PentaxBatteryInfoDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxBatteryInfoDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxBatteryInfoDirectory.PentaxBatteryInfoDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCafPointInfoDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCafPointInfoDescriptor.GetCafGridSizeDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCafPointInfoDescriptor.PentaxCafPointInfoDescriptor(MetadataExtractor.Formats.Exif.Makernotes.PentaxCafPointInfoDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCafPointInfoDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCafPointInfoDirectory.PentaxCafPointInfoDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraInfoDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraInfoDescriptor.GetManufactureDateDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraInfoDescriptor.GetProductionCodeDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraInfoDescriptor.PentaxCameraInfoDescriptor(MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraInfoDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraInfoDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraInfoDirectory.PentaxCameraInfoDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDescriptor.GetAFPointModeDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDescriptor.GetAFPointSelected2Description() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDescriptor.GetAvApertureSettingDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDescriptor.GetBaseExposureCompensationDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDescriptor.GetBracketShotNumberDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDescriptor.GetDriveMode2Description() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDescriptor.GetEvStepsDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDescriptor.GetExposureBracketStepSizeDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDescriptor.GetFlashOptions2Description() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDescriptor.GetFlashOptionsDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDescriptor.GetFocusMode2Description() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDescriptor.GetIsoFloorDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDescriptor.GetJpgRecordedPixelsDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDescriptor.GetMeteringModeDescription(int tagType) -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDescriptor.GetPictureMode2Description() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDescriptor.GetProgramLineDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDescriptor.GetRawAndJpgRecordingDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDescriptor.GetRotationDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDescriptor.GetSvIsoSettingDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDescriptor.GetTvExposureTimeSettingDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDescriptor.GetWhiteBalanceSetDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDescriptor.PentaxCameraSettingsDescriptor(MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.PentaxCameraSettingsDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxColorInfoDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxColorInfoDirectory.PentaxColorInfoDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxEVStepInfoDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.PentaxEVStepInfoDescriptor.PentaxEVStepInfoDescriptor(MetadataExtractor.Formats.Exif.Makernotes.PentaxEVStepInfoDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxEVStepInfoDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxEVStepInfoDirectory.PentaxEVStepInfoDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxFaceInfoDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxFaceInfoDirectory.PentaxFaceInfoDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxFaceInfoK3IIIDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxFaceInfoK3IIIDirectory.PentaxFaceInfoK3IIIDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxFacePosDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxFacePosDirectory.PentaxFacePosDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxFaceSizeDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxFaceSizeDirectory.PentaxFaceSizeDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxFilterInfoDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.PentaxFilterInfoDescriptor.PentaxFilterInfoDescriptor(MetadataExtractor.Formats.Exif.Makernotes.PentaxFilterInfoDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxFilterInfoDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxFilterInfoDirectory.PentaxFilterInfoDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxFlashInfoDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.PentaxFlashInfoDescriptor.GetExternalFlashGuideNumberDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxFlashInfoDescriptor.PentaxFlashInfoDescriptor(MetadataExtractor.Formats.Exif.Makernotes.PentaxFlashInfoDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxFlashInfoDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxFlashInfoDirectory.PentaxFlashInfoDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxImageControlDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.PentaxImageControlDescriptor.GetBWFilterDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxImageControlDescriptor.PentaxImageControlDescriptor(MetadataExtractor.Formats.Exif.Makernotes.PentaxImageControlDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxImageControlDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxImageControlDirectory.PentaxImageControlDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxKelvinWBDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.PentaxKelvinWBDescriptor.PentaxKelvinWBDescriptor(MetadataExtractor.Formats.Exif.Makernotes.PentaxKelvinWBDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxKelvinWBDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxKelvinWBDirectory.PentaxKelvinWBDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLensCorrDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLensCorrDescriptor.GetDiffractionCorrectionDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLensCorrDescriptor.PentaxLensCorrDescriptor(MetadataExtractor.Formats.Exif.Makernotes.PentaxLensCorrDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLensCorrDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLensCorrDirectory.PentaxLensCorrDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLensDataDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLensDataDescriptor.GetLensFStopsDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLensDataDescriptor.GetLensFocalLengthDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLensDataDescriptor.GetMaxApertureDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLensDataDescriptor.GetNominalMaxApertureDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLensDataDescriptor.GetNominalMinApertureDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLensDataDescriptor.PentaxLensDataDescriptor(MetadataExtractor.Formats.Exif.Makernotes.PentaxLensDataDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLensDataDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLensDataDirectory.PentaxLensDataDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLensInfoDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLensInfoDescriptor.GetLensTypeDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLensInfoDescriptor.PentaxLensInfoDescriptor(MetadataExtractor.Formats.Exif.Makernotes.PentaxLensInfoDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLensInfoDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLensInfoDirectory.PentaxLensInfoDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLensInfoQDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLensInfoQDirectory.PentaxLensInfoQDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLensRecDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLensRecDescriptor.GetLensTypeDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLensRecDescriptor.PentaxLensRecDescriptor(MetadataExtractor.Formats.Exif.Makernotes.PentaxLensRecDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLensRecDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLensRecDirectory.PentaxLensRecDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLevelInfoDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLevelInfoDescriptor.GetHalfDegreesDescription(int tagType) -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLevelInfoDescriptor.GetNegatedDescription(int tagType) -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLevelInfoDescriptor.PentaxLevelInfoDescriptor(MetadataExtractor.Formats.Exif.Makernotes.PentaxLevelInfoDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLevelInfoDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLevelInfoDirectory.PentaxLevelInfoDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLevelInfoK3IIIDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLevelInfoK3IIIDescriptor.GetHalfDegreesDescription(int tagType) -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLevelInfoK3IIIDescriptor.PentaxLevelInfoK3IIIDescriptor(MetadataExtractor.Formats.Exif.Makernotes.PentaxLevelInfoK3IIIDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLevelInfoK3IIIDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxLevelInfoK3IIIDirectory.PentaxLevelInfoK3IIIDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxPixelShiftInfoDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.PentaxPixelShiftInfoDescriptor.PentaxPixelShiftInfoDescriptor(MetadataExtractor.Formats.Exif.Makernotes.PentaxPixelShiftInfoDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxPixelShiftInfoDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxPixelShiftInfoDirectory.PentaxPixelShiftInfoDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxSRInfoDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.PentaxSRInfoDescriptor.GetSRFocalLengthDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxSRInfoDescriptor.GetSRHalfPressTimeDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxSRInfoDescriptor.GetSRResultDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxSRInfoDescriptor.GetShakeReductionDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxSRInfoDescriptor.PentaxSRInfoDescriptor(MetadataExtractor.Formats.Exif.Makernotes.PentaxSRInfoDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxSRInfoDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxSRInfoDirectory.PentaxSRInfoDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxShotInfoDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.PentaxShotInfoDescriptor.PentaxShotInfoDescriptor(MetadataExtractor.Formats.Exif.Makernotes.PentaxShotInfoDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxShotInfoDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxShotInfoDirectory.PentaxShotInfoDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxTempInfoDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.PentaxTempInfoDescriptor.GetDegreesDescription(int tagType) -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxTempInfoDescriptor.GetTenthsDescription(int tagType) -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxTempInfoDescriptor.PentaxTempInfoDescriptor(MetadataExtractor.Formats.Exif.Makernotes.PentaxTempInfoDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxTempInfoDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxTempInfoDirectory.PentaxTempInfoDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxTimeInfoDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.PentaxTimeInfoDescriptor.GetCityDescription(int tagType) -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxTimeInfoDescriptor.PentaxTimeInfoDescriptor(MetadataExtractor.Formats.Exif.Makernotes.PentaxTimeInfoDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxTimeInfoDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxTimeInfoDirectory.PentaxTimeInfoDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetAELockDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetAFPointSelectedDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetAFPointsInFocus2Description() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetAFPointsInFocusDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetAspectRatioDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetBleachBypassToningDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetBlueBalanceDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetCameraTemperatureDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetClarityControlDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetColorSpaceDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetContrastDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetContrastHighlightDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetContrastHighlightShadowAdjDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetContrastShadowDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetCropModeDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetCrossProcessDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetDestinationCityDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetDestinationDstDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetDigitalZoomDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetDriveModeDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetExposureCompensationDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetFlashModeDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetFocusModeDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetHDFDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetHighLowKeyAdjDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetHometownCityDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetHometownDstDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetHueDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetImageEditingDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetImageToneDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetIntervalShootingDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetIsoDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetMeteringModeDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetMonochromeFilterEffectDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetMonochromeToningDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetNeutralDensityFilterDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetNoiseReductionDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetPentaxImageSizeDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetPentaxModelIdDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetPentaxVersionDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetPictureMode2Description() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetPictureModeDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetPreviewImageSizeDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetQualityDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetRawDevelopmentProcessDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetRawImageSizeDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetRedBalanceDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetSaturationDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetSensitivityAdjustDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetShadowCorrectionDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetSharpnessDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetShutterTypeDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetSnapFocusDistanceDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetWhiteBalanceDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetWhiteBalanceModeDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetWorldTimeLocationDescription() -> string?
+MetadataExtractor.Formats.Exif.Makernotes.PentaxWBLevelsDirectory
+MetadataExtractor.Formats.Exif.Makernotes.PentaxWBLevelsDirectory.PentaxWBLevelsDirectory() -> void
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDirectory.TagAEAperture = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDirectory.TagAEApertureSteps = 7 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDirectory.TagAEBXv = 4 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDirectory.TagAEError = 16 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDirectory.TagAEExposureTime = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDirectory.TagAEIso = 2 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDirectory.TagAEMaxAperture = 8 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDirectory.TagAEMaxAperture2 = 9 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDirectory.TagAEMeteringMode = 11 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDirectory.TagAEMeteringMode2 = 13 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDirectory.TagAEMinAperture = 10 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDirectory.TagAEMinExposureTime = 5 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDirectory.TagAEProgramMode = 6 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDirectory.TagAEWhiteBalance = 12 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDirectory.TagAEXv = 3 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDirectory.TagFlashExposureCompSet = 14 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDirectory.TagLevelIndicator = 15 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDirectory.TagSceneMode = 17 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoDirectory.TagAFCHold = 8 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoDirectory.TagAFCPointTracking = 9 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoDirectory.TagAFCSensitivity = 10 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoDirectory.TagAFDefocus = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoDirectory.TagAFHold = 5 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoDirectory.TagAFIntegrationTime = 2 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoDirectory.TagAFPointValues = 12 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoDirectory.TagAFPointsInFocus = 3 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoDirectory.TagAFPointsSelected = 13 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoDirectory.TagAFPointsUnknown = 14 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoDirectory.TagAFPredictor = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoDirectory.TagActionInAFCCont = 7 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoDirectory.TagFirstFrameActionInAFC = 6 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoDirectory.TagLiveView = 4 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoDirectory.TagSubjectRecognition = 11 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoK3IIIDirectory.TagAFAreaSize = 6 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoK3IIIDirectory.TagAFAreas = 5 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoK3IIIDirectory.TagAFFrameSize = 4 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoK3IIIDirectory.TagAFMode = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoK3IIIDirectory.TagAFSelectionMode = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoK3IIIDirectory.TagMaxNumAFPoints = 2 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoK3IIIDirectory.TagNumAFPoints = 3 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAfPointInfoDirectory.TagAfPointsInFocus = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAfPointInfoDirectory.TagAfPointsSelected = 2 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAfPointInfoDirectory.TagAfPointsSpecial = 3 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAfPointInfoDirectory.TagNumAfPoints = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAwbInfoDirectory.TagTungstenAwb = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxAwbInfoDirectory.TagWhiteBalanceAutoAdjustment = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxBatteryInfoDirectory.TagBodyBatteryAdLoad = 5 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxBatteryInfoDirectory.TagBodyBatteryAdNoLoad = 4 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxBatteryInfoDirectory.TagBodyBatteryPercent = 12 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxBatteryInfoDirectory.TagBodyBatteryState = 2 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxBatteryInfoDirectory.TagBodyBatteryVoltage = 13 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxBatteryInfoDirectory.TagBodyBatteryVoltage1 = 8 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxBatteryInfoDirectory.TagBodyBatteryVoltage2 = 9 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxBatteryInfoDirectory.TagBodyBatteryVoltage3 = 10 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxBatteryInfoDirectory.TagBodyBatteryVoltage4 = 11 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxBatteryInfoDirectory.TagGripBatteryAdLoad = 7 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxBatteryInfoDirectory.TagGripBatteryAdNoLoad = 6 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxBatteryInfoDirectory.TagGripBatteryPercent = 14 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxBatteryInfoDirectory.TagGripBatteryState = 3 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxBatteryInfoDirectory.TagGripBatteryVoltage = 15 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxBatteryInfoDirectory.TagPowerAvailable = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxBatteryInfoDirectory.TagPowerSource = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCafPointInfoDirectory.TagCafGridSize = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCafPointInfoDirectory.TagCafPointsInFocus = 2 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCafPointInfoDirectory.TagCafPointsSelected = 3 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCafPointInfoDirectory.TagNumCafPoints = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraInfoDirectory.TagInternalSerialNumber = 4 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraInfoDirectory.TagManufactureDate = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraInfoDirectory.TagPentaxModelId = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraInfoDirectory.TagProductionCode = 2 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagAFPointMode = 7 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagAFPointSelected2 = 9 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagApertureRingUse = 4 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagAvApertureSetting = 27 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagBaseExposureCompensation = 29 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagBracketShotNumber = 13 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagDriveMode2 = 11 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagEDialInProgram = 3 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagEvSteps = 2 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagExposureBracketStepSize = 12 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagFlashOptions = 5 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagFlashOptions2 = 21 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagFocusMode2 = 8 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagIsoAuto = 20 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagIsoFloor = 10 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagIsoSetting = 25 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagJpgRecordedPixels = 17 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagLinkAEToAFPoint = 18 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagMeteringMode2 = 6 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagMeteringMode3 = 22 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagMultipleExposureSet = 15 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagPictureMode2 = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagProgramLine = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagRawAndJpgRecording = 16 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagRotation = 24 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagSensitivitySteps = 19 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagSrActive = 23 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagSvIsoSetting = 28 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagTvExposureTimeSetting = 26 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.TagWhiteBalanceSet = 14 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxColorInfoDirectory.TagWBShiftAB = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxColorInfoDirectory.TagWBShiftGM = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxEVStepInfoDirectory.TagEvSteps = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxEVStepInfoDirectory.TagLiveView = 2 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxEVStepInfoDirectory.TagSensitivitySteps = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxFaceInfoDirectory.TagFacePosition = 2 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxFaceInfoDirectory.TagFacesDetected = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxFaceInfoK3IIIDirectory.MaxFaces = 10 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxFaceInfoK3IIIDirectory.PartArea = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxFaceInfoK3IIIDirectory.PartEye1 = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxFaceInfoK3IIIDirectory.PartEye2 = 2 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxFaceInfoK3IIIDirectory.TagCafArea = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxFaceInfoK3IIIDirectory.TagFaceImageSize = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxFaceInfoK3IIIDirectory.TagFacesDetectedA = 2 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxFaceInfoK3IIIDirectory.TagFacesDetectedB = 3 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxFacePosDirectory.MaxFaces = 32 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxFilterInfoDirectory.FilterCount = 20 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxFilterInfoDirectory.TagDigitalFilter01 = 2 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxFilterInfoDirectory.TagSourceDirectoryIndex = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxFilterInfoDirectory.TagSourceFileIndex = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxFlashInfoDirectory.TagExternalFlashBounce = 26 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxFlashInfoDirectory.TagExternalFlashExposureComp = 25 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxFlashInfoDirectory.TagExternalFlashGuideNumber = 24 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxFlashInfoDirectory.TagExternalFlashMode = 2 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxFlashInfoDirectory.TagFlashStatus = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxFlashInfoDirectory.TagInternalFlashMode = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxFlashInfoDirectory.TagInternalFlashStrength = 3 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxFlashInfoDirectory.TagTtlDaADown = 5 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxFlashInfoDirectory.TagTtlDaAUp = 4 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxFlashInfoDirectory.TagTtlDaBDown = 7 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxFlashInfoDirectory.TagTtlDaBUp = 6 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxImageControlDirectory.TagBWFilter = 17 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxImageControlDirectory.TagBWGrainEffect = 19 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxImageControlDirectory.TagBWToning = 13 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxImageControlDirectory.TagBleachBypassToning = 14 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxImageControlDirectory.TagClarity = 10 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxImageControlDirectory.TagContrast = 3 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxImageControlDirectory.TagContrastHighlight = 4 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxImageControlDirectory.TagContrastShadow = 5 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxImageControlDirectory.TagCrossProcessingColorTone = 21 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxImageControlDirectory.TagHDRToneLevel = 16 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxImageControlDirectory.TagHDRToning = 15 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxImageControlDirectory.TagHighLowKey = 2 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxImageControlDirectory.TagHue = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxImageControlDirectory.TagRetroToning = 8 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxImageControlDirectory.TagSaturation = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxImageControlDirectory.TagShading = 9 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxImageControlDirectory.TagSharpness = 6 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxKelvinWBDirectory.TagKelvinWBDaylight = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxLensCorrDirectory.TagChromaticAberrationCorrection = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxLensCorrDirectory.TagDiffractionCorrection = 3 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxLensCorrDirectory.TagDistortionCorrection = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxLensCorrDirectory.TagPeripheralIlluminationCorr = 2 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxLensDataDirectory.TagAutoAperture = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxLensDataDirectory.TagFocusRangeIndex = 4 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxLensDataDirectory.TagLensFStops = 2 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxLensDataDirectory.TagLensFocalLength = 5 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxLensDataDirectory.TagMaxAperture = 8 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxLensDataDirectory.TagMinAperture = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxLensDataDirectory.TagMinFocusDistance = 3 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxLensDataDirectory.TagNominalMaxAperture = 6 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxLensDataDirectory.TagNominalMinAperture = 7 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxLensInfoDirectory.TagLensType = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxLensInfoQDirectory.TagLensInfo = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxLensInfoQDirectory.TagLensModel = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxLensRecDirectory.TagExtenderStatus = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxLensRecDirectory.TagLensType = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxLevelInfoDirectory.TagCompositionAdjust = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxLevelInfoDirectory.TagCompositionAdjustRotation = 6 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxLevelInfoDirectory.TagCompositionAdjustX = 4 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxLevelInfoDirectory.TagCompositionAdjustY = 5 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxLevelInfoDirectory.TagLevelOrientation = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxLevelInfoDirectory.TagPitchAngle = 3 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxLevelInfoDirectory.TagRollAngle = 2 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxLevelInfoK3IIIDirectory.TagCameraOrientation = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxLevelInfoK3IIIDirectory.TagPitchAngle = 2 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxLevelInfoK3IIIDirectory.TagRollAngle = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxPixelShiftInfoDirectory.TagPixelShiftResolution = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxSRInfoDirectory.TagSRFocalLength = 3 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxSRInfoDirectory.TagSRHalfPressTime = 2 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxSRInfoDirectory.TagSRResult = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxSRInfoDirectory.TagShakeReduction = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxShotInfoDirectory.TagCameraOrientation = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxTempInfoDirectory.TagCameraTemperature4 = 3 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxTempInfoDirectory.TagCameraTemperature5 = 4 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxTempInfoDirectory.TagSensorTemperature = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxTempInfoDirectory.TagSensorTemperature2 = 2 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxTempInfoDirectory.TagShotNumber = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxTimeInfoDirectory.TagDestinationCity = 4 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxTimeInfoDirectory.TagDestinationDst = 2 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxTimeInfoDirectory.TagHometownCity = 3 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxTimeInfoDirectory.TagHometownDst = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxTimeInfoDirectory.TagWorldTimeLocation = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDirectory.TagAFInfoK3III = 1036 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDirectory.TagCAFPointInfo = 568 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDirectory.TagCropMode = 152 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDirectory.TagDataDump = 1022 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDirectory.TagFaceInfoK3III = 1035 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDirectory.TagHDF = 158 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDirectory.TagImageControl = 583 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDirectory.TagSnapFocusDistance = 153 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxWBLevelsDirectory.TagWBRggbLevelsCloudy = 2 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxWBLevelsDirectory.TagWBRggbLevelsDaylight = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxWBLevelsDirectory.TagWBRggbLevelsFlash = 7 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxWBLevelsDirectory.TagWBRggbLevelsFluorescentD = 4 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxWBLevelsDirectory.TagWBRggbLevelsFluorescentL = 8 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxWBLevelsDirectory.TagWBRggbLevelsFluorescentN = 5 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxWBLevelsDirectory.TagWBRggbLevelsFluorescentW = 6 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxWBLevelsDirectory.TagWBRggbLevelsShade = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxWBLevelsDirectory.TagWBRggbLevelsTungsten = 3 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxWBLevelsDirectory.TagWBRggbLevelsUserSelected = 9 -> int
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoK3IIIDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoK3IIIDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxAfPointInfoDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxAfPointInfoDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxAwbInfoDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxAwbInfoDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxBatteryInfoDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxBatteryInfoDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxCafPointInfoDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxCafPointInfoDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraInfoDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraInfoDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxCameraSettingsDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxColorInfoDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxEVStepInfoDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxEVStepInfoDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxFaceInfoDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxFaceInfoK3IIIDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxFacePosDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxFaceSizeDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxFilterInfoDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxFilterInfoDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxFlashInfoDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxFlashInfoDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxImageControlDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxImageControlDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxKelvinWBDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxKelvinWBDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxLensCorrDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxLensCorrDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxLensDataDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxLensDataDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxLensInfoDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxLensInfoDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxLensInfoQDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxLensRecDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxLensRecDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxLevelInfoDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxLevelInfoDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxLevelInfoK3IIIDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxLevelInfoK3IIIDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxPixelShiftInfoDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxPixelShiftInfoDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxSRInfoDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxSRInfoDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxShotInfoDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxShotInfoDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxTempInfoDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxTempInfoDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxTimeInfoDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxTimeInfoDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.PentaxWBLevelsDirectory.Name.get -> string!
+static MetadataExtractor.Formats.Exif.Makernotes.PentaxFaceInfoK3IIIDirectory.GetFaceTag(char set, int face, int part) -> int
