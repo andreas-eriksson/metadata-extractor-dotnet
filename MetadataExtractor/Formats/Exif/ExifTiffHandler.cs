@@ -487,6 +487,8 @@ public class ExifTiffHandler : DirectoryTiffHandler
     {
         if (CurrentDirectory is CanonMakernoteDirectory canon)
             AddCanonInternalSerialNumber(canon);
+        else if (CurrentDirectory is SonyType1MakernoteDirectory sony)
+            AddSonyInternalSerialNumber(sony);
 
         if (CurrentDirectory is ExifIfd0Directory or ExifSubIfdDirectory or ExifThumbnailDirectory or ExifImageDirectory)
         {
@@ -1138,6 +1140,77 @@ public class ExifTiffHandler : DirectoryTiffHandler
         if (serial.Length >= 6 && serial.All(c => (c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || c == '_'))
             directory.Set(CanonMakernoteDirectory.TagInternalSerialNumber, serial);
     }
+
+    private void AddSonyInternalSerialNumber(SonyType1MakernoteDirectory directory)
+    {
+        var make = GetMake();
+        if (make is null || !make.StartsWith("SONY", StringComparison.OrdinalIgnoreCase))
+            return;
+
+        var block = directory.GetObject(Tag9050) switch
+        {
+            byte[] bytes => bytes,
+            StringValue text => text.Bytes,
+            _ => null,
+        };
+
+        if (SonyInternalSerial.Read(GetModel(), block) is { } serial)
+            directory.Set(SonyType1MakernoteDirectory.TagInternalSerialNumber, serial);
+
+        var block9400 = directory.GetObject(Tag9400) switch
+        {
+            byte[] bytes => bytes,
+            StringValue text => text.Bytes,
+            _ => null,
+        };
+
+        if (block9400 is not null && SonyTag9400Directory.FromBlock(block9400, GetModel()) is { } info)
+        {
+            info.Parent = directory;
+            Directories.Add(info);
+        }
+
+        var panorama = directory.TryGetInt64(SonyType1MakernoteDirectory.TagPanorama, out var panoramaValue) && panoramaValue is 0x0101 or 0x01010000;
+        // Blocks are read in tag order and share what they learn, such as the lens mount
+        var state = new SonyState
+        {
+            Software = Directories.OfType<ExifIfd0Directory>().FirstOrDefault()?.GetString(ExifDirectoryBase.TagSoftware) ?? "",
+        };
+
+        foreach (var tag in SonyBinaryBlocks.Tags.OrderBy(t => t))
+        {
+            // The enciphered block 0x9400 has its own reader above
+            if (tag == Tag9400 || !directory.ContainsTag(tag))
+                continue;
+
+            var bytes = directory.GetObject(tag) switch
+            {
+                byte[] array => array,
+                StringValue text => text.Bytes,
+                _ => null,
+            };
+
+            if (bytes is not null && SonyBinaryBlocks.Read(tag, bytes, GetModel(), state, panorama) is { } blockDirectory)
+                AddSonyBlock(blockDirectory, directory);
+        }
+    }
+
+    private void AddSonyBlock(SonyBinaryDirectory block, Directory parent)
+    {
+        // A block that only holds nested tables is left out
+        if (block.Tags.Count != 0)
+        {
+            block.Parent = parent;
+            Directories.Add(block);
+            parent = block;
+        }
+
+        foreach (var child in block.Children)
+            AddSonyBlock(child, parent);
+    }
+
+    private const int Tag9400 = 0x9400;
+    private const int Tag9050 = 0x9050;
 
     private static bool? TryGetPentaxByteOrder(ReadOnlySpan<byte> header, int index)
     {
