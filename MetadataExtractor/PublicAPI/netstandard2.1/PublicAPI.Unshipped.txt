@@ -520,6 +520,32 @@ const MetadataExtractor.Formats.QuickTime.QuickTimeMetadataHeaderDirectory.TagSu
 const MetadataExtractor.Formats.QuickTime.QuickTimeMetadataHeaderDirectory.TagCategory = 38 -> int
 const MetadataExtractor.Formats.QuickTime.QuickTimeMetadataHeaderDirectory.TagMood = 39 -> int
 *REMOVED*const MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDirectory.TagDataDump = 766 -> int
+MetadataExtractor.Formats.Exif.Makernotes.FujifilmAfcSettingsDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.FujifilmAfcSettingsDescriptor.FujifilmAfcSettingsDescriptor(MetadataExtractor.Formats.Exif.Makernotes.FujifilmAfcSettingsDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.FujifilmAfcSettingsDirectory
+MetadataExtractor.Formats.Exif.Makernotes.FujifilmAfcSettingsDirectory.FujifilmAfcSettingsDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.FujifilmDriveSettingsDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.FujifilmDriveSettingsDescriptor.FujifilmDriveSettingsDescriptor(MetadataExtractor.Formats.Exif.Makernotes.FujifilmDriveSettingsDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.FujifilmDriveSettingsDirectory
+MetadataExtractor.Formats.Exif.Makernotes.FujifilmDriveSettingsDirectory.FujifilmDriveSettingsDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.FujifilmFocusSettingsDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.FujifilmFocusSettingsDescriptor.FujifilmFocusSettingsDescriptor(MetadataExtractor.Formats.Exif.Makernotes.FujifilmFocusSettingsDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.FujifilmFocusSettingsDirectory
+MetadataExtractor.Formats.Exif.Makernotes.FujifilmFocusSettingsDirectory.FujifilmFocusSettingsDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.FujifilmPrioritySettingsDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.FujifilmPrioritySettingsDescriptor.FujifilmPrioritySettingsDescriptor(MetadataExtractor.Formats.Exif.Makernotes.FujifilmPrioritySettingsDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.FujifilmPrioritySettingsDirectory
+MetadataExtractor.Formats.Exif.Makernotes.FujifilmPrioritySettingsDirectory.FujifilmPrioritySettingsDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.KodakKdcDirectory
+MetadataExtractor.Formats.Exif.Makernotes.KodakKdcDirectory.KodakKdcDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.KodakType7MakernoteDirectory
+MetadataExtractor.Formats.Exif.Makernotes.KodakType7MakernoteDirectory.KodakType7MakernoteDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.MinoltaMakernoteDescriptor
+MetadataExtractor.Formats.Exif.Makernotes.MinoltaMakernoteDescriptor.MinoltaMakernoteDescriptor(MetadataExtractor.Formats.Exif.Makernotes.MinoltaMakernoteDirectory! directory) -> void
+MetadataExtractor.Formats.Exif.Makernotes.MinoltaMakernoteDirectory
+MetadataExtractor.Formats.Exif.Makernotes.MinoltaMakernoteDirectory.MinoltaMakernoteDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.MotorolaMakernoteDirectory
+MetadataExtractor.Formats.Exif.Makernotes.MotorolaMakernoteDirectory.MotorolaMakernoteDirectory() -> void
 MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDescriptor
 MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDescriptor.GetAEApertureStepsDescription() -> string?
 MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDescriptor.GetAEBXvDescription() -> string?
@@ -756,6 +782,160 @@ MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetWhit
 MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetWorldTimeLocationDescription() -> string?
 MetadataExtractor.Formats.Exif.Makernotes.PentaxWBLevelsDirectory
 MetadataExtractor.Formats.Exif.Makernotes.PentaxWBLevelsDirectory.PentaxWBLevelsDirectory() -> void
+MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDescriptor.GetSerialNumberDescription() -> string?
+const MetadataExtractor.Formats.Exif.Makernotes.CanonMakernoteDirectory.TagBatteryType = 56 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.CanonMakernoteDirectory.TagInternalSerialNumber = 65686 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.CanonMakernoteDirectory.TagPictureStylePc = 16393 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.CanonMakernoteDirectory.TagRawDataLength = 130 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.CasioType2MakernoteDirectory.TagAfMode = 12297 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.CasioType2MakernoteDirectory.TagAfPointPosition = 8225 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.CasioType2MakernoteDirectory.TagArtMode = 12315 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.CasioType2MakernoteDirectory.TagArtModeParameters = 12555 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.CasioType2MakernoteDirectory.TagAutoIso = 12296 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.CasioType2MakernoteDirectory.TagBracketSequence = 12317 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.CasioType2MakernoteDirectory.TagCaptureFrameRate = 16385 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.CasioType2MakernoteDirectory.TagContrast2 = 12306 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.CasioType2MakernoteDirectory.TagDriveMode = 12547 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.CasioType2MakernoteDirectory.TagFacesDetected = 8476 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.CasioType2MakernoteDirectory.TagFirmwareDate = 8193 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.CasioType2MakernoteDirectory.TagImageStabilization = 12320 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.CasioType2MakernoteDirectory.TagLightingMode = 12330 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.CasioType2MakernoteDirectory.TagPortraitRefiner = 12331 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.CasioType2MakernoteDirectory.TagSaturation2 = 12307 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.CasioType2MakernoteDirectory.TagSequenceNumber = 12316 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.CasioType2MakernoteDirectory.TagSharpness2 = 12305 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.CasioType2MakernoteDirectory.TagSpecialEffectLevel = 12336 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.CasioType2MakernoteDirectory.TagSpecialEffectMode = 8310 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.CasioType2MakernoteDirectory.TagSpecialEffectSetting = 12337 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.CasioType2MakernoteDirectory.TagVideoQuality = 16387 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmAfcSettingsDirectory.TagAfCSetting = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmAfcSettingsDirectory.TagAfCSpeedTrackingSensitivity = 3 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmAfcSettingsDirectory.TagAfCTrackingSensitivity = 2 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmAfcSettingsDirectory.TagAfCZoneAreaSwitching = 4 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmDriveSettingsDirectory.TagDriveMode = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmDriveSettingsDirectory.TagDriveSpeed = 2 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmFocusSettingsDirectory.TagAfAreaMode = 3 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmFocusSettingsDirectory.TagAfAreaPointSize = 4 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmFocusSettingsDirectory.TagAfAreaZoneSize = 5 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmFocusSettingsDirectory.TagFocusMode2 = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmFocusSettingsDirectory.TagPreAf = 2 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagAdvancedFilter = 4609 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagAfMode = 4130 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagBwAdjustment = 4169 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagBwMagentaGreen = 4171 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagClarity = 4111 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagColorChromeEffect = 4168 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagColorChromeFxBlue = 4174 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagCompositeImageCount1 = 4433 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagCompositeImageCount2 = 4434 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagCompositeImageMode = 4432 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagCropFlag = 4177 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagCropMode = 4173 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagCropSize = 4179 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagCropTopLeft = 4178 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagDRangePriority = 5187 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagDRangePriorityAuto = 5188 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagDRangePriorityFixed = 5189 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagDigitalZoom = 4164 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagExposureCount = 4146 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagFaceElementPositions = 16899 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagFaceElementSelected = 16389 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagFaceElementTypes = 16897 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagFlickerReduction = 5190 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagFrameHeight = 14370 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagFrameRate = 14368 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagFrameWidth = 14369 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagFujiModel = 5191 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagFujiModel2 = 5192 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagFujiRating = 5169 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagFullHdHighSpeedRec = 14372 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagGrainEffectRoughness = 4167 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagGrainEffectSize = 4172 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagHighlightTone = 4161 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagImageGeneration = 5174 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagLensModulationOptimizer = 4165 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagMultipleExposure = 4151 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagNumFaceElements = 16896 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagPanoramaAngle = 4435 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagPanoramaDirection = 4436 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagPeripheralLighting = 14340 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagPixelShiftOffset = 4358 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagPixelShiftShots = 4357 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagRollAngle = 5197 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagSceneRecognition = 5157 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagShadowTone = 4160 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagShutterType = 4176 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagVideoCompression = 14342 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagVideoRecordingMode = 14339 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagWbBlue = 5196 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagWbGreen = 5195 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagWbRed = 5194 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmMakernoteDirectory.TagWhiteBalanceBracketing = 4354 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmPrioritySettingsDirectory.TagAfCPriority = 2 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.FujifilmPrioritySettingsDirectory.TagAfSPriority = 1 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.KodakKdcDirectory.TagSerialNumber = 64000 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.KodakType7MakernoteDirectory.TagSerialNumber = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.MinoltaMakernoteDirectory.TagColorCompensationFilter = 273 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.MinoltaMakernoteDirectory.TagColorMode = 257 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.MinoltaMakernoteDirectory.TagColorTemperature = 267 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.MinoltaMakernoteDirectory.TagCompressedImageSize = 64 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.MinoltaMakernoteDirectory.TagFlashExposureComp = 260 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.MinoltaMakernoteDirectory.TagImageStabilization = 263 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.MinoltaMakernoteDirectory.TagLensType = 268 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.MinoltaMakernoteDirectory.TagMakerNoteVersion = 0 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.MinoltaMakernoteDirectory.TagPreviewImageLength = 137 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.MinoltaMakernoteDirectory.TagPreviewImageStart = 136 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.MinoltaMakernoteDirectory.TagQuality = 258 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.MinoltaMakernoteDirectory.TagRawAndJpgRecording = 265 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.MinoltaMakernoteDirectory.TagSceneMode = 256 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.MinoltaMakernoteDirectory.TagTeleconverter = 261 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.MinoltaMakernoteDirectory.TagWhiteBalance = 277 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.MinoltaMakernoteDirectory.TagWhiteBalanceFineTune = 274 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.MinoltaMakernoteDirectory.TagZoneMatching = 266 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.MotorolaMakernoteDirectory.TagSerialNumber = 21761 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.OlympusMakernoteDirectory.TagSensorArea = 1024 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.OlympusMakernoteDirectory.TagSensorBlackLevel = 1025 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.OlympusMakernoteDirectory.TagZoomedPreviewLength = 3845 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.OlympusMakernoteDirectory.TagZoomedPreviewSize = 3846 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.OlympusMakernoteDirectory.TagZoomedPreviewStart = 3844 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagAfAreaSize = 222 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagAfSubjectDetection = 233 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagBatteryLevel = 56 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagDarkFocusEnvironment = 32771 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagDiffractionCorrection = 188 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagDynamicRangeBoost = 238 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagFilterEffect = 161 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagFocusBracket = 189 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagHighlightShadow = 173 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagHighlightWarning = 32770 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagHybridLogGamma = 212 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagIsoValue = 209 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagJpegQuality = 67 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagLensTypeMake = 196 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagLensTypeModel = 197 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagLensTypeModel2 = 228 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagLongExposureNrUsed = 190 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagLut1Name = 241 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagLut1Opacity = 243 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagLut2Name = 244 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagLut2Opacity = 245 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagManometerPressure = 134 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagMergedImages = 118 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagMinimumIso = 232 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagMonochromeFilterEffect = 172 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagMonochromeGrainEffect = 210 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagMultiExposure = 180 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagNoiseReductionStrength = 214 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagPostFocusMerging = 191 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagRedEyeRemoval = 185 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagSensorType = 202 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagTimeStamp = 175 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagVideoBurstMode = 187 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagVideoBurstResolution = 179 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagVideoFrameRate = 39 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagVideoPreburst = 193 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagWbShiftCreativeControl = 146 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PanasonicMakernoteDirectory.TagWbShiftIntelligentAuto = 139 -> int
 const MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDirectory.TagAEAperture = 1 -> int
 const MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDirectory.TagAEApertureSteps = 7 -> int
 const MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDirectory.TagAEBXv = 4 -> int
@@ -967,6 +1147,74 @@ const MetadataExtractor.Formats.Exif.Makernotes.PentaxWBLevelsDirectory.TagWBRgg
 const MetadataExtractor.Formats.Exif.Makernotes.PentaxWBLevelsDirectory.TagWBRggbLevelsShade = 1 -> int
 const MetadataExtractor.Formats.Exif.Makernotes.PentaxWBLevelsDirectory.TagWBRggbLevelsTungsten = 3 -> int
 const MetadataExtractor.Formats.Exif.Makernotes.PentaxWBLevelsDirectory.TagWBRggbLevelsUserSelected = 9 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagAFAreaMode = 4613 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagAFAreaXPosition = 4611 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagAFAreaXPosition1 = 4609 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagAFAreaYPosition = 4612 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagAFAreaYPosition1 = 4610 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagAFStatus = 4608 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagAutoBracketing = 4103 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagColorTempKelvin = 4871 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagColorTemperature = 4872 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagContrast = 4114 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagCropMode = 4120 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagCroppedImageHeight = 5636 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagCroppedImageWidth = 5635 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagDriveMode = 4098 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagDynamicRangeExpansion = 4110 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagFlashExposureComp = 4107 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagFlashMode = 4106 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagFocalLength = 5376 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagFocusMode = 4102 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagFullPressSnap = 4109 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagHueAdjust = 4118 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagImageEffects = 4112 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagMacroMode = 4105 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagManualFlashOutput = 4108 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagNDFilter = 4121 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagNoiseReduction = 4111 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagRecordingFormat = 4096 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagSaturation = 4115 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagSensorHeight = 5634 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagSensorWidth = 5633 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagSerialNumber = 5 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagSharpness = 4116 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagToningEffect = 4117 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagVignetting = 4113 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagWbBracketShotNumber = 4122 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDirectory.TagWideAdapter = 4119 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.SamsungType2MakernoteDirectory.TagLocationName = 49 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.SigmaMakernoteDirectory.TagCameraCalibration = 287 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.SigmaMakernoteDirectory.TagCameraModelName = 132 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.SigmaMakernoteDirectory.TagColorMode = 44 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.SigmaMakernoteDirectory.TagDigitalFilter = 89 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.SigmaMakernoteDirectory.TagExposureCompensation = 71 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.SigmaMakernoteDirectory.TagFade = 312 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.SigmaMakernoteDirectory.TagFileFormat = 38 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.SigmaMakernoteDirectory.TagFirmware2 = 87 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.SigmaMakernoteDirectory.TagIso = 134 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.SigmaMakernoteDirectory.TagLensFocalRange = 42 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.SigmaMakernoteDirectory.TagLensMaxApertureRange = 43 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.SigmaMakernoteDirectory.TagLensType = 39 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.SigmaMakernoteDirectory.TagPictureMode = 61 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.SigmaMakernoteDirectory.TagPictureModeStrength = 275 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.SigmaMakernoteDirectory.TagQuattroFirmware = 140 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.SigmaMakernoteDirectory.TagQuattroResolutionMode = 135 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.SigmaMakernoteDirectory.TagQuattroWhiteBalance = 136 -> int
+const MetadataExtractor.Formats.Exif.Makernotes.SigmaMakernoteDirectory.TagVignette = 313 -> int
+override MetadataExtractor.Formats.Exif.Makernotes.FujifilmAfcSettingsDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.FujifilmAfcSettingsDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.FujifilmDriveSettingsDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.FujifilmDriveSettingsDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.FujifilmFocusSettingsDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.FujifilmFocusSettingsDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.FujifilmPrioritySettingsDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.FujifilmPrioritySettingsDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.KodakKdcDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.KodakType7MakernoteDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.MinoltaMakernoteDescriptor.GetDescription(int tagType) -> string?
+override MetadataExtractor.Formats.Exif.Makernotes.MinoltaMakernoteDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.MotorolaMakernoteDirectory.Name.get -> string!
 override MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDescriptor.GetDescription(int tagType) -> string?
 override MetadataExtractor.Formats.Exif.Makernotes.PentaxAEInfoDirectory.Name.get -> string!
 override MetadataExtractor.Formats.Exif.Makernotes.PentaxAFInfoDescriptor.GetDescription(int tagType) -> string?
@@ -1025,4 +1273,5 @@ override MetadataExtractor.Formats.Exif.Makernotes.PentaxTimeInfoDescriptor.GetD
 override MetadataExtractor.Formats.Exif.Makernotes.PentaxTimeInfoDirectory.Name.get -> string!
 override MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetDescription(int tagType) -> string?
 override MetadataExtractor.Formats.Exif.Makernotes.PentaxWBLevelsDirectory.Name.get -> string!
+override MetadataExtractor.Formats.Exif.Makernotes.RicohMakernoteDescriptor.GetDescription(int tagType) -> string?
 static MetadataExtractor.Formats.Exif.Makernotes.PentaxFaceInfoK3IIIDirectory.GetFaceTag(char set, int face, int part) -> int
