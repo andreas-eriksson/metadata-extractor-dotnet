@@ -60,8 +60,8 @@ public sealed partial class PentaxType2MakernoteDescriptor
         if (GetValues(TagPictureMode) is not { } values)
             return null;
 
-        // The Optio 555 uses a different set of names for the first four modes
-        var optio555 = values[0] is >= 0 and < 4 && ModelMatches(@"Optio 555\b");
+        // The Optio 555 uses a different set of names for the first four modes, but only if there is a single value
+        var optio555 = values.Length == 1 && values[0] is >= 0 and < 4 && ModelMatches(@"Optio 555\b");
         var first = optio555
             ? _optio555PictureModes.TryGetValue(values[0], out var special) ? special : Describe(values[0], _pictureModes, false)
             : Describe(values[0], _pictureModes, false);
