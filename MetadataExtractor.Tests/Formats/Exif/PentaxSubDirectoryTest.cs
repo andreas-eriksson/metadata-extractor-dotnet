@@ -642,23 +642,23 @@ public sealed class PentaxSubDirectoryTest
     }
 
     [Theory]
-    [InlineData("PENTAX K-1", 0xe, new[] { 17, 0 }, "Center, Single Point")]
-    [InlineData("PENTAX K-1", 0xe, new[] { 273, 5 }, "Zone Select Center, Expanded Area 33-point (L)")]
+    [InlineData("PENTAX K-1", 0xe, new[] { 17, 0 }, "Center; Single Point")]
+    [InlineData("PENTAX K-1", 0xe, new[] { 273, 5 }, "Zone Select Center; Expanded Area 33-point (L)")]
     [InlineData("PENTAX K-1", 0xe, new[] { 0xfffd }, "Automatic Tracking AF")]
     [InlineData("PENTAX K-1", 0xe, new[] { 40 }, "Unknown (40)")]
-    [InlineData("PENTAX K-3 II", 0xe, new[] { 14, 5 }, "Center, Expanded Area 27-point (L)")]
+    [InlineData("PENTAX K-3 II", 0xe, new[] { 14, 5 }, "Center; Expanded Area 27-point (L)")]
     [InlineData("PENTAX K-3 II", 0xe, new[] { 270 }, "Zone Select Center")]
-    [InlineData("PENTAX K-5", 0xe, new[] { 6, 1 }, "Center, Expanded Area")]
+    [InlineData("PENTAX K-5", 0xe, new[] { 6, 1 }, "Center; Expanded Area")]
     [InlineData("PENTAX K-5", 0xe, new[] { 0xfffa }, "Auto 2")]
     [InlineData("PENTAX K-3", 0xf, new[] { 0x2001 }, "Top-left, Center")]
     [InlineData("PENTAX K-3", 0xf, new[] { 0 }, "(none)")]
     [InlineData("PENTAX K10D", 0xf, new[] { 5 }, "Center")]
     [InlineData("PENTAX K10D", 0xf, new[] { 0xffff }, "None")]
     [InlineData("PENTAX K10D", 0xf, new[] { 12 }, "Unknown (0xc)")]
-    [InlineData("PENTAX K10D", 0xc, new[] { 0x100, 0x3f }, "Auto, Fired, Internal")]
+    [InlineData("PENTAX K10D", 0xc, new[] { 0x100, 0x3f }, "Auto, Fired; Internal")]
     [InlineData("PENTAX K10D", 0xc, new[] { 0x1ff }, "Unknown (0x1ff)")]
     [InlineData("PENTAX K10D", 0xd, new[] { 0x111 }, "AF-C (Release-priority)")]
-    [InlineData("PENTAX K10D", 0xb, new[] { 5, 3 }, "Portrait, 3")]
+    [InlineData("PENTAX K10D", 0xb, new[] { 5, 3 }, "Portrait; 3")]
     [InlineData("PENTAX Optio 555", 0xb, new[] { 1 }, "M")]
     [InlineData("PENTAX K10D", 0xb, new[] { 1 }, "Shutter Speed Priority")]
     public void DescribesModelDependentMainTags(string model, int tag, int[] values, string expected)
@@ -678,8 +678,8 @@ public sealed class PentaxSubDirectoryTest
         var pentax = Read("PENTAX Corporation", false, "PENTAX K-5",
             (0x33, [5, 0, 1]),
             (0x34, [1, 2, 4, 0x10])).OfType<PentaxType2MakernoteDirectory>().Single();
-        Assert.Equal("Aperture Priority, 1/3 EV steps", pentax.GetDescription(PentaxType2MakernoteDirectory.TagPictureMode2));
-        Assert.Equal("Continuous, Self-timer (2 s), Remote Continuous Shooting, HDR", pentax.GetDescription(PentaxType2MakernoteDirectory.TagDriveMode));
+        Assert.Equal("Aperture Priority; 1/3 EV steps", pentax.GetDescription(PentaxType2MakernoteDirectory.TagPictureMode2));
+        Assert.Equal("Continuous; Self-timer (2 s); Remote Continuous Shooting; HDR", pentax.GetDescription(PentaxType2MakernoteDirectory.TagDriveMode));
     }
 
     [Fact]

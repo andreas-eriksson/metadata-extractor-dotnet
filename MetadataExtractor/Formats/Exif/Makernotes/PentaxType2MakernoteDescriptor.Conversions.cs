@@ -59,7 +59,7 @@ public sealed partial class PentaxType2MakernoteDescriptor
         if (GetUnsignedValues(tagType) is not { } values)
             return null;
 
-        return string.Join(", ", values.Select((v, i) => i < tables.Length
+        return string.Join("; ", values.Select((v, i) => i < tables.Length
             ? Describe(v, tables[i], hex: false)
             : v.ToString(CultureInfo.InvariantCulture)));
     }
@@ -198,7 +198,7 @@ public sealed partial class PentaxType2MakernoteDescriptor
         var comp = values.Length == 1 ? values[0] / 256.0 : (sbyte)values[0] / 6.0;
         var parts = new List<string> { comp != 0 ? comp.ToString("+0.0;-0.0", CultureInfo.InvariantCulture) : "0" };
         parts.AddRange(values.Skip(1).Select(v => v.ToString(CultureInfo.InvariantCulture)));
-        return Join(parts);
+        return Join(parts, "; ");
     }
 
     private string? GetColorTemperatureDescription()
@@ -252,7 +252,7 @@ public sealed partial class PentaxType2MakernoteDescriptor
         if (values.Length > 1)
             parts.Add(FormattableString.Invariant($"{values[1]} faces detected"));
         parts.AddRange(values.Skip(2).Select(v => v.ToString(CultureInfo.InvariantCulture)));
-        return Join(parts, ", ");
+        return Join(parts, "; ");
     }
 
     private string? GetIsoAutoMinSpeedDescription()
@@ -272,7 +272,7 @@ public sealed partial class PentaxType2MakernoteDescriptor
         if (values.Length > 1)
             parts.Add(values[1] != 0 ? PentaxBinary.FormatExposureTime(Math.Pow(2, -PentaxBinary.PentaxEv(values[1] - 68))) : "0");
         parts.AddRange(values.Skip(2).Select(v => v.ToString(CultureInfo.InvariantCulture)));
-        return Join(parts, ", ");
+        return Join(parts, "; ");
     }
 
     private string? GetSkinToneCorrectionDescription()

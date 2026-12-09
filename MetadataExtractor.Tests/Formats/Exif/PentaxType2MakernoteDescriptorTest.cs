@@ -118,13 +118,13 @@ public sealed class PentaxType2MakernoteDescriptorTest
     }
 
     [Theory]
-    [InlineData(PentaxType2MakernoteDirectory.TagDynamicRangeExpansion, new[] { 1, 2, 0, 0 }, "On, Auto, 0, 0")]
-    [InlineData(PentaxType2MakernoteDirectory.TagFaceDetect, new[] { 5, 2 }, "On (5 faces max), 2 faces detected")]
-    [InlineData(PentaxType2MakernoteDirectory.TagFaceDetect, new[] { 0, 0 }, "Off, 0 faces detected")]
-    [InlineData(PentaxType2MakernoteDirectory.TagHDR, new[] { 2, 1, 4, 0 }, "HDR 1, Auto-align On, 1 EV, 0")]
+    [InlineData(PentaxType2MakernoteDirectory.TagDynamicRangeExpansion, new[] { 1, 2, 0, 0 }, "On; Auto; 0; 0")]
+    [InlineData(PentaxType2MakernoteDirectory.TagFaceDetect, new[] { 5, 2 }, "On (5 faces max); 2 faces detected")]
+    [InlineData(PentaxType2MakernoteDirectory.TagFaceDetect, new[] { 0, 0 }, "Off; 0 faces detected")]
+    [InlineData(PentaxType2MakernoteDirectory.TagHDR, new[] { 2, 1, 4, 0 }, "HDR 1; Auto-align On; 1 EV; 0")]
     [InlineData(PentaxType2MakernoteDirectory.TagSkinToneCorrection, new[] { 1, 2 }, "On (type 2)")]
-    [InlineData(PentaxType2MakernoteDirectory.TagISOAutoParameters, new[] { 3, 0 }, "Auto Standard, 0")]
-    [InlineData(PentaxType2MakernoteDirectory.TagHighISONoiseReduction, new[] { 4, 1, 56 }, "Medium, Active, ISO>800")]
+    [InlineData(PentaxType2MakernoteDirectory.TagISOAutoParameters, new[] { 3, 0 }, "Auto Standard; 0")]
+    [InlineData(PentaxType2MakernoteDirectory.TagHighISONoiseReduction, new[] { 4, 1, 56 }, "Medium; Active; ISO>800")]
     public void ListDescriptions(int tag, int[] values, string expected)
     {
         var (directory, descriptor) = Create();
@@ -137,7 +137,7 @@ public sealed class PentaxType2MakernoteDescriptorTest
     {
         var (directory, descriptor) = Create();
         directory.Set(PentaxType2MakernoteDirectory.TagSaturation, new ushort[] { 4, 7 });
-        Assert.Equal("+1 (medium high), 7", descriptor.GetDescription(PentaxType2MakernoteDirectory.TagSaturation));
+        Assert.Equal("+1 (medium high); 7", descriptor.GetDescription(PentaxType2MakernoteDirectory.TagSaturation));
     }
 
     [Fact]
@@ -155,6 +155,6 @@ public sealed class PentaxType2MakernoteDescriptorTest
         Assert.Equal("2 m - DOF2", descriptor.GetDescription(PentaxType2MakernoteDirectory.TagSnapFocusDistance));
         Assert.Equal("12.3.2.0", descriptor.GetDescription(PentaxType2MakernoteDirectory.TagPentaxVersion));
         Assert.Equal("640x480", descriptor.GetDescription(PentaxType2MakernoteDirectory.TagPreviewImageSize));
-        Assert.Equal("+2 (high), 0", descriptor.GetDescription(PentaxType2MakernoteDirectory.TagContrast));
+        Assert.Equal("+2 (high); 0", descriptor.GetDescription(PentaxType2MakernoteDirectory.TagContrast));
     }
 }

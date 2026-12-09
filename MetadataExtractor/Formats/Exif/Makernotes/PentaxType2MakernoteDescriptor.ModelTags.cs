@@ -45,10 +45,12 @@ public sealed partial class PentaxType2MakernoteDescriptor
     /// <summary>Describes each value with the table at the same position, like a Perl PrintConv list. Values without a table are shown as they are.</summary>
     private string? DescribeList(int tagType, bool hex, params Dictionary<int, string>[] tables)
     {
-        if (GetValues(tagType) is not { } values)
-            return null;
+        return GetValues(tagType) is { } values ? DescribeValues(values, hex, tables) : null;
+    }
 
-        return string.Join(", ", values.Select((v, i) => i < tables.Length
+    private static string DescribeValues(int[] values, bool hex, Dictionary<int, string>[] tables)
+    {
+        return string.Join("; ", values.Select((v, i) => i < tables.Length
             ? Describe(v, tables[i], hex)
             : v.ToString(CultureInfo.InvariantCulture)));
     }
@@ -67,7 +69,7 @@ public sealed partial class PentaxType2MakernoteDescriptor
             : Describe(values[0], _pictureModes, false);
 
         return values.Length > 1
-            ? first + ", " + string.Join(", ", values.Skip(1).Select(v => v.ToString(CultureInfo.InvariantCulture)))
+            ? first + "; " + string.Join("; ", values.Skip(1).Select(v => v.ToString(CultureInfo.InvariantCulture)))
             : first;
     }
 
@@ -108,7 +110,10 @@ public sealed partial class PentaxType2MakernoteDescriptor
             modes = _afAreaModesOther;
         }
 
-        return DescribeList(TagAFPointSelected, false, points, modes);
+        // ExifTool reads the values as int16u, while some files store them as signed 16 bit numbers
+        return GetValues(TagAFPointSelected) is { } values
+            ? DescribeValues(values.Select(v => v & 0xffff).ToArray(), false, [points, modes])
+            : null;
     }
 
     // 0x000f
@@ -139,7 +144,7 @@ public sealed partial class PentaxType2MakernoteDescriptor
             : FormattableString.Invariant($"Unknown ({values[0]})");
 
         return values.Length >= 3
-            ? mode + ", " + Describe(values[2], _evSteps, false)
+            ? mode + "; " + Describe(values[2], _evSteps, false)
             : mode;
     }
 

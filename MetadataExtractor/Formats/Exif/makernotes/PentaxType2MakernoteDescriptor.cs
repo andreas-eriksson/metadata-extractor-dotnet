@@ -264,7 +264,7 @@ public sealed partial class PentaxType2MakernoteDescriptor(PentaxType2MakernoteD
             var first = map(values[0]) ?? $"Unknown ({values[0]})";
             return values.Length == 1
                 ? first
-                : first + ", " + string.Join(", ", values.Skip(1).Select(v => v.ToString(CultureInfo.InvariantCulture)));
+                : first + "; " + string.Join("; ", values.Skip(1).Select(v => v.ToString(CultureInfo.InvariantCulture)));
         }
 
         return GetValueDescription(tagType, map);
