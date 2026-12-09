@@ -25,6 +25,7 @@ public sealed class PentaxFacePosDirectory : Directory
 
     public PentaxFacePosDirectory() : base(_tagNameMap)
     {
+        SetDescriptor(new TagDescriptor<PentaxFacePosDirectory>(this));
     }
 
     public override string Name => "Pentax Face Position";
@@ -55,6 +56,7 @@ public sealed class PentaxFaceSizeDirectory : Directory
 
     public PentaxFaceSizeDirectory() : base(_tagNameMap)
     {
+        SetDescriptor(new TagDescriptor<PentaxFaceSizeDirectory>(this));
     }
 
     public override string Name => "Pentax Face Size";
@@ -425,6 +427,7 @@ public sealed class PentaxFaceInfoK3IIIDirectory : Directory
 
     public PentaxFaceInfoK3IIIDirectory() : base(_tagNameMap)
     {
+        SetDescriptor(new TagDescriptor<PentaxFaceInfoK3IIIDirectory>(this));
     }
 
     public override string Name => "Pentax Face Info K-3 III";

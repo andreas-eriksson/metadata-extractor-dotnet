@@ -209,6 +209,7 @@ public sealed class PentaxFaceInfoDirectory : Directory
 
     public PentaxFaceInfoDirectory() : base(_tagNameMap)
     {
+        SetDescriptor(new TagDescriptor<PentaxFaceInfoDirectory>(this));
     }
 
     public override string Name => "Pentax Face Info";

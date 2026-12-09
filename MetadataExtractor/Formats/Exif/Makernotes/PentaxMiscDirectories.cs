@@ -460,6 +460,7 @@ public sealed class PentaxColorInfoDirectory : Directory
 
     public PentaxColorInfoDirectory() : base(_tagNameMap)
     {
+        SetDescriptor(new TagDescriptor<PentaxColorInfoDirectory>(this));
     }
 
     public override string Name => "Pentax Color Info";
@@ -737,6 +738,7 @@ public sealed class PentaxWBLevelsDirectory : Directory
 
     public PentaxWBLevelsDirectory() : base(_tagNameMap)
     {
+        SetDescriptor(new TagDescriptor<PentaxWBLevelsDirectory>(this));
     }
 
     public override string Name => "Pentax WB Levels";
@@ -773,6 +775,7 @@ public sealed class PentaxLensInfoQDirectory : Directory
 
     public PentaxLensInfoQDirectory() : base(_tagNameMap)
     {
+        SetDescriptor(new TagDescriptor<PentaxLensInfoQDirectory>(this));
     }
 
     public override string Name => "Pentax Lens Info Q";

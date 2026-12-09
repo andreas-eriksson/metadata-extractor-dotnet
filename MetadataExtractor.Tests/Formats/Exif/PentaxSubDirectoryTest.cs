@@ -784,4 +784,25 @@ public sealed class PentaxSubDirectoryTest
 
         return stream.ToArray();
     }
+
+    [Fact]
+    public void AllPentaxDirectoriesCanDescribeTheirTags()
+    {
+        // Directories without a descriptor throw when the description of a tag is requested
+        var types = typeof(Directory).Assembly.GetTypes()
+            .Where(type => type.Name.StartsWith("Pentax", StringComparison.Ordinal)
+                && !type.IsAbstract
+                && typeof(Directory).IsAssignableFrom(type)
+                && type.GetConstructor(Type.EmptyTypes) is not null)
+            .ToList();
+
+        Assert.NotEmpty(types);
+
+        foreach (var type in types)
+        {
+            var directory = (Directory)Activator.CreateInstance(type)!;
+            var exception = Record.Exception(() => directory.GetDescription(0));
+            Assert.True(exception is null, $"{type.Name}: {exception}");
+        }
+    }
 }
