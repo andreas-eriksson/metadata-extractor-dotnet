@@ -531,12 +531,9 @@ public sealed class PentaxCafPointInfoDirectory : Directory
         directory.Set(TagCafGridSize, new[] { grid >> 4, grid & 0x0f });
 
         var length = Math.Min((points + 3) / 4, byteCount - 2);
-        if (length > 0)
-        {
-            var mask = reader.GetBytes(offset + 2, length);
-            directory.Set(TagCafPointsInFocus, mask);
-            directory.Set(TagCafPointsSelected, mask);
-        }
+        var mask = reader.GetBytes(offset + 2, length);
+        directory.Set(TagCafPointsInFocus, mask);
+        directory.Set(TagCafPointsSelected, mask);
 
         return directory;
     }
@@ -611,13 +608,10 @@ public sealed class PentaxAfPointInfoDirectory : Directory
             return directory;
 
         var length = Math.Min((points + 3) / 4, byteCount - 4);
-        if (length > 0)
-        {
-            var mask = reader.GetBytes(offset + 4, length);
-            directory.Set(TagAfPointsInFocus, mask);
-            directory.Set(TagAfPointsSelected, mask);
-            directory.Set(TagAfPointsSpecial, mask);
-        }
+        var mask = reader.GetBytes(offset + 4, length);
+        directory.Set(TagAfPointsInFocus, mask);
+        directory.Set(TagAfPointsSelected, mask);
+        directory.Set(TagAfPointsSpecial, mask);
 
         return directory;
     }
@@ -654,8 +648,11 @@ internal static class PentaxAfPoints
     /// <param name="value">The value the bits must have, or null if any of the bits may be set.</param>
     public static string? Describe(byte[]? bytes, int count, int mask, int? value)
     {
-        if (bytes is null || bytes.Length == 0)
+        if (bytes is null)
             return null;
+
+        if (bytes.Length == 0)
+            return "(none)";
 
         var points = new List<string>();
         // ExifTool always looks at the first point, even if there are none
