@@ -133,6 +133,14 @@ public sealed class PentaxType2MakernoteDescriptorTest
     }
 
     [Fact]
+    public void ShowsSecondValueOfSaturationAsIs()
+    {
+        var (directory, descriptor) = Create();
+        directory.Set(PentaxType2MakernoteDirectory.TagSaturation, new ushort[] { 4, 7 });
+        Assert.Equal("+1 (medium high), 7", descriptor.GetDescription(PentaxType2MakernoteDirectory.TagSaturation));
+    }
+
+    [Fact]
     public void ArrayDescriptions()
     {
         var (directory, descriptor) = Create();
@@ -147,6 +155,6 @@ public sealed class PentaxType2MakernoteDescriptorTest
         Assert.Equal("2 m - DOF2", descriptor.GetDescription(PentaxType2MakernoteDirectory.TagSnapFocusDistance));
         Assert.Equal("12.3.2.0", descriptor.GetDescription(PentaxType2MakernoteDirectory.TagPentaxVersion));
         Assert.Equal("640x480", descriptor.GetDescription(PentaxType2MakernoteDirectory.TagPreviewImageSize));
-        Assert.Equal("+2 (high)", descriptor.GetDescription(PentaxType2MakernoteDirectory.TagContrast));
+        Assert.Equal("+2 (high), 0", descriptor.GetDescription(PentaxType2MakernoteDirectory.TagContrast));
     }
 }

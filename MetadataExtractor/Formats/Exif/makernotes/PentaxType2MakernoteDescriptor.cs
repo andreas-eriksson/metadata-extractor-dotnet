@@ -258,9 +258,14 @@ public sealed partial class PentaxType2MakernoteDescriptor(PentaxType2MakernoteD
 
     private string? GetFirstValueDescription(int tagType, Func<int, string?> map)
     {
-        // Some models store a pair of values; the first is the documented setting
+        // Some models store a pair of values; the first is the documented setting and the second is shown as it is
         if (Directory.GetInt32Array(tagType) is { Length: > 0 } values)
-            return map(values[0]) ?? $"Unknown ({values[0]})";
+        {
+            var first = map(values[0]) ?? $"Unknown ({values[0]})";
+            return values.Length == 1
+                ? first
+                : first + ", " + string.Join(", ", values.Skip(1).Select(v => v.ToString(CultureInfo.InvariantCulture)));
+        }
 
         return GetValueDescription(tagType, map);
     }
