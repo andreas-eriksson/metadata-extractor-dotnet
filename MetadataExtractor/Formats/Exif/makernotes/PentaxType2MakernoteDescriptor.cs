@@ -41,7 +41,7 @@ public sealed partial class PentaxType2MakernoteDescriptor(PentaxType2MakernoteD
             TagCameraTemperature => GetCameraTemperatureDescription(),
             TagAELock => GetAELockDescription(),
             TagNoiseReduction => GetNoiseReductionDescription(),
-            _ => GetModelDependentDescription(tagType) ?? GetTableDescriptionForTag(tagType) ?? base.GetDescription(tagType),
+            _ => GetModelDependentDescription(tagType) ?? GetConvertedDescription(tagType) ?? GetTableDescriptionForTag(tagType) ?? base.GetDescription(tagType),
         };
     }
 
