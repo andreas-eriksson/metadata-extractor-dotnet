@@ -61,6 +61,9 @@ public sealed class PentaxCameraInfoDescriptor(PentaxCameraInfoDirectory directo
     {
         return tagType switch
         {
+            PentaxCameraInfoDirectory.TagPentaxModelId => Directory.TryGetInt64(tagType, out long modelId)
+                ? PentaxType2MakernoteDescriptor._PentaxModelIdTable.TryGetValue(modelId.ToString(CultureInfo.InvariantCulture), out var modelName) ? modelName : PentaxBinary.UnknownValue(modelId, hex: true)
+                : null,
             PentaxCameraInfoDirectory.TagManufactureDate => GetManufactureDateDescription(),
             PentaxCameraInfoDirectory.TagProductionCode => GetProductionCodeDescription(),
             _ => base.GetDescription(tagType),

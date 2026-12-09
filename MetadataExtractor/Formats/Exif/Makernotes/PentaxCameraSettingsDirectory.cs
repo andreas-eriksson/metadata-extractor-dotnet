@@ -369,11 +369,11 @@ public sealed class PentaxCameraSettingsDescriptor(PentaxCameraSettingsDirectory
 
     public string? GetExposureBracketStepSizeDescription() => Lookup(Directory, PentaxCameraSettingsDirectory.TagExposureBracketStepSize, _bracketStepSize);
 
-    public string? GetBracketShotNumberDescription() => Lookup(Directory, PentaxCameraSettingsDirectory.TagBracketShotNumber, _bracketShotNumber);
+    public string? GetBracketShotNumberDescription() => Lookup(Directory, PentaxCameraSettingsDirectory.TagBracketShotNumber, _bracketShotNumber, hex: true);
 
     public string? GetWhiteBalanceSetDescription() => Lookup(Directory, PentaxCameraSettingsDirectory.TagWhiteBalanceSet, _whiteBalanceSet);
 
-    public string? GetRawAndJpgRecordingDescription() => Lookup(Directory, PentaxCameraSettingsDirectory.TagRawAndJpgRecording, _rawAndJpgRecording);
+    public string? GetRawAndJpgRecordingDescription() => Lookup(Directory, PentaxCameraSettingsDirectory.TagRawAndJpgRecording, _rawAndJpgRecording, hex: true);
 
     public string? GetJpgRecordedPixelsDescription() => Lookup(Directory, PentaxCameraSettingsDirectory.TagJpgRecordedPixels, _jpgRecordedPixels);
 

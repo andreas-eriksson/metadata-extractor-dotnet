@@ -581,7 +581,7 @@ public sealed class PentaxShotInfoDescriptor(PentaxShotInfoDirectory directory)
     {
         return tagType switch
         {
-            PentaxShotInfoDirectory.TagCameraOrientation => Lookup(Directory, tagType, _cameraOrientation),
+            PentaxShotInfoDirectory.TagCameraOrientation => Lookup(Directory, tagType, _cameraOrientation, hex: true),
             _ => base.GetDescription(tagType),
         };
     }

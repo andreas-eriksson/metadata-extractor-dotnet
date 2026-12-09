@@ -234,7 +234,7 @@ public sealed partial class PentaxType2MakernoteDescriptor(PentaxType2MakernoteD
 
     public string? GetNoiseReductionDescription() => GetIndexedDescription(TagNoiseReduction, "Off", "On");
 
-    private string? GetTableDescription(int tagType, Dictionary<string, string> table)
+    private string? GetTableDescription(int tagType, Dictionary<string, string> table, bool hex = false)
     {
         // Single values and space separated arrays are both looked up as text
         string key;
@@ -245,7 +245,7 @@ public sealed partial class PentaxType2MakernoteDescriptor(PentaxType2MakernoteD
         else
             return null;
 
-        return table.TryGetValue(key, out string? description) ? description : $"Unknown ({key})";
+        return table.TryGetValue(key, out string? description) ? description : hex && long.TryParse(key, NumberStyles.None, CultureInfo.InvariantCulture, out var number) ? PentaxBinary.UnknownValue(number, hex: true) : $"Unknown ({key})";
     }
 
     private string? GetValueDescription(int tagType, Func<int, string?> map)

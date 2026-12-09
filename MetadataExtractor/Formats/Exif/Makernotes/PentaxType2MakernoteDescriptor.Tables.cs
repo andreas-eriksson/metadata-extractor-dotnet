@@ -41,7 +41,7 @@ public sealed partial class PentaxType2MakernoteDescriptor
         };
     }
 
-    public string? GetPentaxModelIdDescription() => GetTableDescription(TagPentaxModelId, _PentaxModelIdTable);
+    public string? GetPentaxModelIdDescription() => GetTableDescription(TagPentaxModelId, _PentaxModelIdTable, hex: true);
 
     public string? GetPentaxImageSizeDescription() => GetTableDescription(TagPentaxImageSize, _PentaxImageSizeTable);
 
@@ -93,7 +93,7 @@ public sealed partial class PentaxType2MakernoteDescriptor
 
     public string? GetHDFDescription() => GetTableDescription(TagHDF, _HDFTable);
 
-    private static readonly Dictionary<string, string> _PentaxModelIdTable = new()
+    internal static readonly Dictionary<string, string> _PentaxModelIdTable = new()
     {
         { "13", "Optio 330/430" },
         { "76070", "Optio 230" },

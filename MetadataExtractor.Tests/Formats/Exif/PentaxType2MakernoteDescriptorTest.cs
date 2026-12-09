@@ -29,6 +29,7 @@ public sealed class PentaxType2MakernoteDescriptorTest
     [InlineData(PentaxType2MakernoteDirectory.TagSensitivityAdjust, 45, "-0.5")]
     [InlineData(PentaxType2MakernoteDirectory.TagCameraTemperature, 0xfb, "-5 C")]
     [InlineData(PentaxType2MakernoteDirectory.TagPentaxModelId, 76830, "K10D")]
+    [InlineData(PentaxType2MakernoteDirectory.TagPentaxModelId, 77777, "Unknown (0x12fd1)")]
     [InlineData(PentaxType2MakernoteDirectory.TagIso, 12, "400")]
     [InlineData(PentaxType2MakernoteDirectory.TagIso, 65535, "Auto")]
     [InlineData(PentaxType2MakernoteDirectory.TagImageTone, 4, "Vibrant")]

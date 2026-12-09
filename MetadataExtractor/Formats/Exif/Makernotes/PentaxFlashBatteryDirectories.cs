@@ -140,9 +140,9 @@ public sealed class PentaxFlashInfoDescriptor(PentaxFlashInfoDirectory directory
     {
         return tagType switch
         {
-            PentaxFlashInfoDirectory.TagFlashStatus => Lookup(Directory, tagType, _flashStatus),
-            PentaxFlashInfoDirectory.TagInternalFlashMode => Lookup(Directory, tagType, _internalFlashMode),
-            PentaxFlashInfoDirectory.TagExternalFlashMode => Lookup(Directory, tagType, _externalFlashMode),
+            PentaxFlashInfoDirectory.TagFlashStatus => Lookup(Directory, tagType, _flashStatus, hex: true),
+            PentaxFlashInfoDirectory.TagInternalFlashMode => Lookup(Directory, tagType, _internalFlashMode, hex: true),
+            PentaxFlashInfoDirectory.TagExternalFlashMode => Lookup(Directory, tagType, _externalFlashMode, hex: true),
             PentaxFlashInfoDirectory.TagExternalFlashGuideNumber => GetExternalFlashGuideNumberDescription(),
             PentaxFlashInfoDirectory.TagExternalFlashExposureComp => Lookup(Directory, tagType, _externalFlashExposureComp),
             PentaxFlashInfoDirectory.TagExternalFlashBounce => Lookup(Directory, tagType, _externalFlashBounce),

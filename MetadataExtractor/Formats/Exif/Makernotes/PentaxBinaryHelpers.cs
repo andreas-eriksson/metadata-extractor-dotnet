@@ -93,11 +93,17 @@ internal static class PentaxBinary
         return string.Join(", ", names);
     }
 
-    public static string? Lookup(Directory directory, int tagType, Dictionary<int, string> table)
+    public static string? Lookup(Directory directory, int tagType, Dictionary<int, string> table, bool hex = false)
     {
         return directory.TryGetInt32(tagType, out var value)
-            ? table.TryGetValue(value, out var description) ? description : $"Unknown ({value})"
+            ? table.TryGetValue(value, out var description) ? description : UnknownValue(value, hex)
             : null;
+    }
+
+    /// <summary>Formats an unknown value like ExifTool, in hexadecimal for tags with PrintHex.</summary>
+    public static string UnknownValue(long value, bool hex)
+    {
+        return hex ? FormattableString.Invariant($"Unknown (0x{value:x})") : FormattableString.Invariant($"Unknown ({value})");
     }
 
     public static string? Bitmask(Directory directory, int tagType, string? zeroDescription, Dictionary<int, string> bits)
