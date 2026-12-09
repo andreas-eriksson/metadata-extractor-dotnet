@@ -655,14 +655,15 @@ internal static class PentaxAfPoints
             return null;
 
         var points = new List<string>();
-        for (var i = 0; i < count && i / 4 < bytes.Length; i++)
+        // ExifTool always looks at the first point, even if there are none
+        for (var i = 0; i < Math.Max(count, 1) && i / 4 < bytes.Length; i++)
         {
             var bits = (bytes[i / 4] >> (6 - (i % 4) * 2)) & mask;
             if (value is { } expected ? bits == expected : bits != 0)
                 points.Add((i + 1).ToString(CultureInfo.InvariantCulture));
         }
 
-        return points.Count == 0 ? "(none)" : string.Join(",", points);
+        return string.Join(",", points);
     }
 }
 
