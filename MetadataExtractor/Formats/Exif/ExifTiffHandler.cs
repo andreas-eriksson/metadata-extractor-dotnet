@@ -353,6 +353,13 @@ public class ExifTiffHandler : DirectoryTiffHandler
             }
         }
 
+        if (CurrentDirectory is PentaxType2MakernoteDirectory && tagId == PentaxType2MakernoteDirectory.TagAFPointsInFocus2 && byteCount == 4)
+        {
+            // The *istD stores this as four bytes, which ExifTool reads as one 32 bit number in the byte order of the maker note
+            CurrentDirectory.Set(tagId, context.Reader.GetInt32(valueOffset));
+            return true;
+        }
+
         if (CurrentDirectory is PentaxType2MakernoteDirectory
             && tagId is PentaxType2MakernoteDirectory.TagColorMatrixA2 or PentaxType2MakernoteDirectory.TagColorMatrixB2
             && byteCount == 18)
