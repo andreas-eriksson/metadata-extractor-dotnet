@@ -1043,7 +1043,8 @@ public class ExifTiffHandler : DirectoryTiffHandler
         return faceInfo is not null && faceInfo.TryGetInt32(PentaxFaceInfoDirectory.TagFacesDetected, out var count) ? count : 0;
     }
 
-    private string? GetModel() => Directories.OfType<ExifIfd0Directory>().FirstOrDefault()?.GetString(ExifDirectoryBase.TagModel);
+    // ExifTool removes the trailing spaces that cameras use as padding, and Pentax conditions compare the whole model
+    private string? GetModel() => Directories.OfType<ExifIfd0Directory>().FirstOrDefault()?.GetString(ExifDirectoryBase.TagModel)?.TrimEnd();
 
     /// <summary>Guesses the byte order of an IFD from the number of entries, which is the smaller number in the right byte order.</summary>
     private static bool GuessPentaxByteOrder(IndexedReader reader, int ifdOffset)
