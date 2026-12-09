@@ -382,7 +382,7 @@ public class ExifTiffHandler : DirectoryTiffHandler
                 PentaxType2MakernoteDirectory.TagFaceSize => GetPentaxFacesDetected() is > 0 and var faces
                     ? PentaxFaceSizeDirectory.FromReader(context.Reader, valueOffset, byteCount, faces)
                     : null,
-                PentaxType2MakernoteDirectory.TagFilterInfo => PentaxFilterInfoDirectory.FromReader(context.Reader, valueOffset, byteCount, GetMake()?.StartsWith("RICOH", StringComparison.OrdinalIgnoreCase) == true),
+                PentaxType2MakernoteDirectory.TagFilterInfo => PentaxFilterInfoDirectory.FromReader(context.Reader, valueOffset, byteCount, GetMake()?.StartsWith("RICOH", StringComparison.Ordinal) == true),
                 PentaxType2MakernoteDirectory.TagCAFPointInfo => PentaxCafPointInfoDirectory.FromReader(context.Reader, valueOffset, byteCount),
                 PentaxType2MakernoteDirectory.TagAFPointInfo => PentaxAfPointInfoDirectory.FromReader(context.Reader, valueOffset, byteCount, GetModel()),
                 PentaxType2MakernoteDirectory.TagImageControl => PentaxImageControlDirectory.FromReader(context.Reader, valueOffset, byteCount),
@@ -833,15 +833,19 @@ public class ExifTiffHandler : DirectoryTiffHandler
             PushDirectory(new PanasonicMakernoteDirectory());
             TiffReader.ProcessIfd(this, context, ifdOffset: makernoteOffset + 12);
         }
-        else if (headerBytes.StartsWith("PENTAX \0"u8) && headerBytes.Length >= 10 && TryGetPentaxByteOrder(headerBytes, 8) is { } pentaxIsMotorola)
+        else if (headerBytes.StartsWith("PENTAX \0"u8) && headerBytes.Length >= 10)
         {
+            // The byte order mark is not required, as in ExifTool
+            var pentaxIsMotorola = TryGetPentaxByteOrder(headerBytes, 8) ?? GuessPentaxByteOrder(context.Reader, makernoteOffset + 10);
             // Used by cameras such as the Q, Optio S1, RS1500 and WG-1, whatever the make.
             // Offsets are relative to the start of the makernote.
             PushDirectory(new PentaxType2MakernoteDirectory { Make = GetMake(), Model = GetModel() });
             TiffReader.ProcessIfd(this, context.WithByteOrder(pentaxIsMotorola).WithShiftedBaseOffset(makernoteOffset), ifdOffset: 10);
         }
-        else if (headerBytes.StartsWith("AOC\0"u8) && headerBytes.Length >= 6 && TryGetPentaxByteOrder(headerBytes, 4) is { } aocIsMotorola && !IsAsahiOptioRs())
+        else if (headerBytes.StartsWith("AOC\0"u8) && headerBytes.Length >= 6 && !IsAsahiOptioRs())
         {
+            // The byte order mark is not required, as in ExifTool
+            var aocIsMotorola = TryGetPentaxByteOrder(headerBytes, 4) ?? GuessPentaxByteOrder(context.Reader, makernoteOffset + 6);
             // Most Pentax cameras (the *ist D and later, and Samsung cameras with a Pentax style note).
             // Offsets are relative to the start of the TIFF header.
             PushDirectory(new PentaxType2MakernoteDirectory { Make = GetMake(), Model = GetModel() });
@@ -958,16 +962,27 @@ public class ExifTiffHandler : DirectoryTiffHandler
     }
 
     /// <summary>
-    /// Reads a Pentax style maker note ("PENTAX " or "SAMSUNG" with a byte order mark) that starts at <paramref name="offset"/>
+    /// Reads a Pentax style maker note ("PENTAX ", "SAMSUNG" or "RICOH" with a byte order mark) that starts at <paramref name="offset"/>
     /// and whose offsets are relative to its start. Used for the DNGPrivateData tag and for the "hymn" chunk of Pentax AVI files.
     /// </summary>
     internal bool TryProcessPentaxDngPrivateData(in TiffReaderContext context, int offset, int byteCount)
     {
-        if (byteCount < 18 || offset < 0 || offset > context.Reader.Length - byteCount)
+        if (byteCount < 10 || offset < 0 || offset > context.Reader.Length - byteCount)
             return false;
 
         Span<byte> header = stackalloc byte[10];
         context.Reader.GetBytes(offset, header);
+
+        if (header.StartsWith("RICOH\0"u8) && TryGetPentaxByteOrder(header, 6) is { } ricohIsMotorola)
+        {
+            // Ricoh models such as the GR III, with the IFD at offset 8 and offsets relative to the start of the block
+            PushDirectory(new PentaxType2MakernoteDirectory { Make = GetMake(), Model = GetModel() });
+            TiffReader.ProcessIfd(this, context.WithByteOrder(ricohIsMotorola).WithShiftedBaseOffset(offset), ifdOffset: 8);
+            return true;
+        }
+
+        if (byteCount < 18)
+            return false;
 
         if (!(header.StartsWith("PENTAX \0"u8) || header.StartsWith("SAMSUNG\0"u8)) || TryGetPentaxByteOrder(header, 8) is not { } isMotorola)
             return false;
@@ -993,17 +1008,10 @@ public class ExifTiffHandler : DirectoryTiffHandler
         Span<byte> header = stackalloc byte[ifdStart + 2];
         context.Reader.GetBytes(0, header);
 
-        var isMotorola = TryGetPentaxByteOrder(header, 8);
-        if (isMotorola is null)
-        {
-            // Pick the byte order that gives the more plausible number of entries
-            var big = (header[10] << 8) | header[11];
-            var little = (header[11] << 8) | header[10];
-            isMotorola = big < little;
-        }
+        var isMotorola = TryGetPentaxByteOrder(header, 8) ?? GuessPentaxByteOrder(context.Reader, ifdStart);
 
         PushDirectory(new PentaxType2MakernoteDirectory { Make = GetMake(), Model = GetModel() });
-        TiffReader.ProcessIfd(this, context.WithByteOrder(isMotorola.Value).WithShiftedBaseOffset(ifdStart), ifdOffset: 0);
+        TiffReader.ProcessIfd(this, context.WithByteOrder(isMotorola).WithShiftedBaseOffset(ifdStart), ifdOffset: 0);
         return true;
     }
 
@@ -1024,6 +1032,16 @@ public class ExifTiffHandler : DirectoryTiffHandler
     }
 
     private string? GetModel() => Directories.OfType<ExifIfd0Directory>().FirstOrDefault()?.GetString(ExifDirectoryBase.TagModel);
+
+    /// <summary>Guesses the byte order of an IFD from the number of entries, which is the smaller number in the right byte order.</summary>
+    private static bool GuessPentaxByteOrder(IndexedReader reader, int ifdOffset)
+    {
+        if (ifdOffset < 0 || ifdOffset > reader.Length - 2)
+            return false;
+        var first = reader.GetByte(ifdOffset);
+        var second = reader.GetByte(ifdOffset + 1);
+        return ((first << 8) | second) < ((second << 8) | first);
+    }
 
     private static bool? TryGetPentaxByteOrder(ReadOnlySpan<byte> header, int index)
     {

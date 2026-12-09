@@ -14,9 +14,9 @@ public sealed class PentaxMakernoteRoutingTest
 
     [Theory]
     [CombinatorialData]
-    public void ReadsPentaxNotes(bool bigEndian, bool aoc, [CombinatorialValues("PENTAX Corporation", "RICOH IMAGING COMPANY, LTD.", "SAMSUNG")] string make)
+    public void ReadsPentaxNotes(bool bigEndian, bool aoc, [CombinatorialValues("PENTAX Corporation", "RICOH IMAGING COMPANY, LTD.", "SAMSUNG")] string make, bool withByteOrderMark)
     {
-        var directories = new ExifReader().Extract(new ByteArrayReader(Build(bigEndian, aoc, make, model: "Camera")), exifStartOffset: 0).ToList();
+        var directories = new ExifReader().Extract(new ByteArrayReader(Build(bigEndian, aoc, make, model: "Camera", withByteOrderMark)), exifStartOffset: 0).ToList();
 
         var pentax = Assert.Single(directories.OfType<PentaxType2MakernoteDirectory>());
         Assert.Empty(pentax.Errors);
@@ -37,7 +37,7 @@ public sealed class PentaxMakernoteRoutingTest
 
     [Theory]
     [CombinatorialData]
-    public void ReadsPentaxNoteOfDngPrivateData(bool bigEndian, [CombinatorialValues("PENTAX ", "SAMSUNG")] string signature)
+    public void ReadsPentaxNoteOfDngPrivateData(bool bigEndian, [CombinatorialValues("PENTAX ", "SAMSUNG", "RICOH")] string signature)
     {
         var bytes = BuildDng(bigEndian, signature);
         var directories = new ExifReader().Extract(new ByteArrayReader(bytes), exifStartOffset: 0).ToList();
@@ -62,7 +62,7 @@ public sealed class PentaxMakernoteRoutingTest
         Assert.Single(directories.OfType<CasioType2MakernoteDirectory>());
     }
 
-    private static byte[] Build(bool bigEndian, bool aoc, string make, string model)
+    private static byte[] Build(bool bigEndian, bool aoc, string make, string model, bool withByteOrderMark = true)
     {
         var stream = new MemoryStream();
         void Bytes(params byte[] values) => stream.Write(values, 0, values.Length);
@@ -103,6 +103,8 @@ public sealed class PentaxMakernoteRoutingTest
         byte[] header = aoc
             ? [.. "AOC\0"u8, (byte)(bigEndian ? 'M' : 'I'), (byte)(bigEndian ? 'M' : 'I')]
             : [.. "PENTAX \0"u8, (byte)(bigEndian ? 'M' : 'I'), (byte)(bigEndian ? 'M' : 'I')];
+        if (!withByteOrderMark)
+            header = [.. header.Take(header.Length - 2), 0, 0];
         int ifdSize = 2 + 4 * 12 + 4;
         // AOC notes use offsets relative to the TIFF header, "PENTAX " notes relative to the note
         int artistOffset = (aoc ? noteOffset : 0) + header.Length + ifdSize;
