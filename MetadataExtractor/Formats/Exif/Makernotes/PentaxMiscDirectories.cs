@@ -101,7 +101,7 @@ public sealed class PentaxSRInfoDescriptor(PentaxSRInfoDirectory directory)
         // The meaning of the bits is not known for the two byte layout
         return Directory.IsFourByteLayout
             ? Bitmask(Directory, PentaxSRInfoDirectory.TagSRResult, "Not stabilized", _srResultBits)
-            : null;
+            : Bitmask(Directory, PentaxSRInfoDirectory.TagSRResult, null, []);
     }
 
     public string? GetShakeReductionDescription()
