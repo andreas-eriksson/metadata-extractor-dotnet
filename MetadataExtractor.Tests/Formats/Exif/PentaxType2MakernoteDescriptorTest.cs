@@ -44,6 +44,21 @@ public sealed class PentaxType2MakernoteDescriptorTest
         Assert.Equal(expected, descriptor.GetDescription(tag));
     }
 
+    [Theory]
+    [InlineData(PentaxType2MakernoteDirectory.TagIntervalShooting, new[] { 0, 0 }, "Off")]
+    [InlineData(PentaxType2MakernoteDirectory.TagIntervalShooting, new[] { 1, 5 }, "Shot 1 of 5")]
+    [InlineData(PentaxType2MakernoteDirectory.TagClarityControl, new[] { 0, 0 }, "Off")]
+    [InlineData(PentaxType2MakernoteDirectory.TagClarityControl, new[] { 1, 3 }, "+3")]
+    [InlineData(PentaxType2MakernoteDirectory.TagClarityControl, new[] { 1, -2 }, "-2")]
+    [InlineData(PentaxType2MakernoteDirectory.TagClarityControl, new[] { 1, 0 }, "0")]
+    [InlineData(PentaxType2MakernoteDirectory.TagClarityControl, new[] { 2, 1 }, "Unknown (2 1)")]
+    public void PairDescriptions(int tag, int[] values, string expected)
+    {
+        var (directory, descriptor) = Create();
+        directory.Set(tag, values);
+        Assert.Equal(expected, descriptor.GetDescription(tag));
+    }
+
     [Fact]
     public void ArrayDescriptions()
     {

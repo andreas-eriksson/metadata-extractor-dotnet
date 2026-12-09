@@ -83,9 +83,19 @@ public sealed partial class PentaxType2MakernoteDescriptor
 
     public string? GetNeutralDensityFilterDescription() => GetTableDescription(TagNeutralDensityFilter, _NeutralDensityFilterTable);
 
-    public string? GetIntervalShootingDescription() => GetTableDescription(TagIntervalShooting, _IntervalShootingTable);
+    public string? GetIntervalShootingDescription()
+    {
+        if (Directory.GetInt32Array(TagIntervalShooting) is { Length: 2 } values && values.Any(v => v != 0))
+            return FormattableString.Invariant($"Shot {values[0]} of {values[1]}");
+        return GetTableDescription(TagIntervalShooting, _IntervalShootingTable);
+    }
 
-    public string? GetClarityControlDescription() => GetTableDescription(TagClarityControl, _ClarityControlTable);
+    public string? GetClarityControlDescription()
+    {
+        if (Directory.GetInt32Array(TagClarityControl) is { Length: 2 } values && values[0] == 1)
+            return values[1] == 0 ? "0" : FormattableString.Invariant($"{values[1]:+0;-0}");
+        return GetTableDescription(TagClarityControl, _ClarityControlTable);
+    }
 
     public string? GetCropModeDescription() => GetTableDescription(TagCropMode, _CropModeTable);
 
