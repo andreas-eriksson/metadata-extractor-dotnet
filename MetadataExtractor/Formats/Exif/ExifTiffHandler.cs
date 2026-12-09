@@ -353,6 +353,18 @@ public class ExifTiffHandler : DirectoryTiffHandler
             }
         }
 
+        if (CurrentDirectory is PentaxType2MakernoteDirectory
+            && tagId is PentaxType2MakernoteDirectory.TagColorMatrixA2 or PentaxType2MakernoteDirectory.TagColorMatrixB2
+            && byteCount == 18)
+        {
+            // Nine signed 16 bit numbers that are stored as undefined bytes in the byte order of the maker note
+            var matrix = new short[9];
+            for (var i = 0; i < matrix.Length; i++)
+                matrix[i] = context.Reader.GetInt16(valueOffset + i * 2);
+            CurrentDirectory.Set(tagId, matrix);
+            return true;
+        }
+
         if (CurrentDirectory is PentaxType2MakernoteDirectory)
         {
             Directory? pentaxDirectory = tagId switch
