@@ -135,11 +135,13 @@ public sealed class PentaxMakernoteRoutingTest
 
     [Theory]
     [CombinatorialData]
-    public void ReadsPentaxNoteOfAviFiles(bool bigEndian, [CombinatorialValues("hymn", "mknt")] string chunk)
+    public void ReadsPentaxNoteOfAviFiles(bool bigEndian, [CombinatorialValues("hymn", "mknt")] string chunk, [CombinatorialValues("hydt", "pntx")] string list, bool withHeader)
     {
-        // The note is the block of the DNG private data, which also has offsets relative to its start
-        var note = BuildDng(bigEndian, "PENTAX ").Skip(8 + 2 + 12 + 4).ToArray();
-        var directories = Avi.AviMetadataReader.ReadMetadata(new MemoryStream(BuildAvi(chunk, note)));
+        // The note is the block of the DNG private data, but with offsets relative to the IFD at offset 10
+        var note = BuildDng(bigEndian, "PENTAX ", offsetBias: 10).Skip(8 + 2 + 12 + 4).ToArray();
+        if (!withHeader)
+            note = [.. new byte[10], .. note.Skip(10)];
+        var directories = Avi.AviMetadataReader.ReadMetadata(new MemoryStream(BuildAvi(list, chunk, note)));
 
         var pentax = Assert.Single(directories.OfType<PentaxType2MakernoteDirectory>());
         Assert.Empty(pentax.Errors);
@@ -149,7 +151,7 @@ public sealed class PentaxMakernoteRoutingTest
         Assert.Same(Assert.Single(directories.OfType<Avi.AviDirectory>()), pentax.Parent);
     }
 
-    private static byte[] BuildAvi(string chunk, byte[] note)
+    private static byte[] BuildAvi(string list, string chunk, byte[] note)
     {
         var padded = note.Length % 2 == 0 ? note : [.. note, (byte)0];
         var stream = new MemoryStream();
@@ -163,14 +165,14 @@ public sealed class PentaxMakernoteRoutingTest
         Bytes(Encoding.ASCII.GetBytes("AVI "));
         Bytes(Encoding.ASCII.GetBytes("LIST"));
         U32(listSize);
-        Bytes(Encoding.ASCII.GetBytes("hydt"));
+        Bytes(Encoding.ASCII.GetBytes(list));
         Bytes(Encoding.ASCII.GetBytes(chunk));
         U32(note.Length);
         Bytes(padded);
         return stream.ToArray();
     }
 
-    private static byte[] BuildDng(bool bigEndian, string signature)
+    private static byte[] BuildDng(bool bigEndian, string signature, int offsetBias = 0)
     {
         var stream = new MemoryStream();
         void Bytes(params byte[] values) => stream.Write(values, 0, values.Length);
@@ -188,9 +190,9 @@ public sealed class PentaxMakernoteRoutingTest
         const int noteOffset = 8 + 2 + 12 + 4;
         byte[] header = [.. Encoding.ASCII.GetBytes(signature), 0, (byte)(bigEndian ? 'M' : 'I'), (byte)(bigEndian ? 'M' : 'I')];
         int ifdSize = 2 + 4 * 12 + 4;
-        int artistOffset = header.Length + ifdSize; // relative to the block
+        int artistOffset = header.Length + ifdSize - offsetBias; // relative to the block
         int cameraInfoOffset = artistOffset + artistBytes.Length;
-        int noteLength = cameraInfoOffset + 20;
+        int noteLength = header.Length + ifdSize + artistBytes.Length + 20;
 
         Bytes(bigEndian ? [(byte)'M', (byte)'M'] : [(byte)'I', (byte)'I']);
         U16(42);

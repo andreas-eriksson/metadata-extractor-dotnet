@@ -48,7 +48,8 @@ public sealed class AviRiffHandler : IRiffHandler
         return fourCc.SequenceEqual("hdrl"u8)
             || fourCc.SequenceEqual("strl"u8)
             || fourCc.SequenceEqual("AVI "u8)
-            || fourCc.SequenceEqual("hydt"u8); // Pentax metadata
+            || fourCc.SequenceEqual("hydt"u8) // Pentax metadata
+            || fourCc.SequenceEqual("pntx"u8); // Pentax Q-S1 metadata
     }
 
     public void ProcessChunk(string fourCc, byte[] payload)
@@ -136,14 +137,14 @@ public sealed class AviRiffHandler : IRiffHandler
             case "hymn":
             case "mknt":
             {
-                // A Pentax maker note, with offsets relative to the start of the chunk
+                // A Pentax maker note, with the IFD at offset 10 and offsets relative to the IFD
                 var aviDirectory = GetOrCreateAviDirectory();
                 var count = _directories.Count;
                 var handler = new ExifTiffHandler(_directories, exifStartOffset: 0);
                 try
                 {
                     var context = new TiffReaderContext(new ByteArrayReader(payload), isMotorolaByteOrder: false, isBigTiff: false);
-                    handler.TryProcessPentaxDngPrivateData(context, 0, payload.Length);
+                    handler.TryProcessPentaxAviMakernote(context, payload.Length);
                 }
                 catch (IOException e)
                 {

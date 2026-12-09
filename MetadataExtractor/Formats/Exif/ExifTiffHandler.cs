@@ -978,6 +978,35 @@ public class ExifTiffHandler : DirectoryTiffHandler
         return true;
     }
 
+    /// <summary>
+    /// Reads the Pentax maker note of an AVI file ("hymn" or "mknt" chunk). The IFD starts at offset 10 of the chunk, and
+    /// unlike the maker note of an Exif segment, offsets are relative to the start of the IFD. The header is not required, and
+    /// the byte order is taken from it if present, or guessed (the K-70 is little-endian, the K-x big-endian).
+    /// </summary>
+    internal bool TryProcessPentaxAviMakernote(in TiffReaderContext context, int byteCount)
+    {
+        const int ifdStart = 10;
+
+        if (byteCount < ifdStart + 2)
+            return false;
+
+        Span<byte> header = stackalloc byte[ifdStart + 2];
+        context.Reader.GetBytes(0, header);
+
+        var isMotorola = TryGetPentaxByteOrder(header, 8);
+        if (isMotorola is null)
+        {
+            // Pick the byte order that gives the more plausible number of entries
+            var big = (header[10] << 8) | header[11];
+            var little = (header[11] << 8) | header[10];
+            isMotorola = big < little;
+        }
+
+        PushDirectory(new PentaxType2MakernoteDirectory { Make = GetMake(), Model = GetModel() });
+        TiffReader.ProcessIfd(this, context.WithByteOrder(isMotorola.Value).WithShiftedBaseOffset(ifdStart), ifdOffset: 0);
+        return true;
+    }
+
     private string? GetMake() => Directories.OfType<ExifIfd0Directory>().FirstOrDefault()?.GetString(ExifDirectoryBase.TagMake);
 
     /// <summary>The number of faces that the Pentax maker note says were detected, from the face detection tag or the face information.</summary>
