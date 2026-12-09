@@ -42,7 +42,7 @@ public sealed class PentaxLensInfoDirectory : Directory
 
         // The *ist series and some of the K100D and K110D use the old layout
         var isOldLayout = ModelMatches(model, @"(\*ist|GX-1[LS])")
-            || (ModelMatches(model, "(K100D|K110D)") && byteCount > 21 && (Byte(20) == 0xff || (Byte(20) == 0 && Byte(21) == 0)));
+            || (ModelMatches(model, "(K100D|K110D)") && byteCount > 20 && (Byte(20) == 0xff || (byteCount > 21 && Byte(20) == 0 && Byte(21) == 0)));
 
         if (isOldLayout)
         {
