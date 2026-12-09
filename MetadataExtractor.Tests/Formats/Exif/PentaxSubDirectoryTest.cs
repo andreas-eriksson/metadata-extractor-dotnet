@@ -225,6 +225,18 @@ public sealed class PentaxSubDirectoryTest
         Assert.Equal("Attached", lens.GetDescription(PentaxLensRecDirectory.TagExtenderStatus));
     }
 
+    [Theory]
+    [InlineData(4, 0, "smc PENTAX-DA 21mm F3.2 AL Limited (4 0)")]
+    [InlineData(4, 4, "Sigma 50mm F1.4 EX DG HSM ? (4 4)")]
+    [InlineData(7, 4, "Sigma 50mm F1.4 EX DG HSM ? (7 4)")]
+    [InlineData(7, 0, "smc PENTAX-DA 21mm F3.2 AL Limited")]
+    public void DescribesLensTypeWithFallbacks(byte series, byte model, string expected)
+    {
+        var lens = Single<PentaxLensRecDirectory>(false, "PENTAX K-5", (TagLensRec, [series, model, 0, 0]));
+
+        Assert.Equal(expected, lens.GetDescription(PentaxLensRecDirectory.TagLensType));
+    }
+
     [Fact]
     public void DescribesUnknownLensType()
     {

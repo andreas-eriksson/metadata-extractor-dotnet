@@ -283,11 +283,17 @@ internal static class PentaxLensTypes
             return name;
 
         // The *ist D may report series 4 for series 7 lenses
-        if (series == 4 && _lensTypes.TryGetValue(Key(7, model), out name))
-            return $"{name} ({series} {model})";
+        var current = series;
+        if (current == 4)
+        {
+            current = 7;
+            if (_lensTypes.TryGetValue(Key(current, model), out name))
+                return $"{name} ({series} {model})";
+        }
 
-        // Cameras that do not know the SDM lenses may report series 7 instead of 8
-        if (series == 7 && _lensTypes.TryGetValue(Key(8, model), out name))
+        // Cameras that do not know the SDM lenses may report series 7 instead of 8. As in ExifTool, this also applies to series 4
+        // after it has been changed to 7 above.
+        if (current == 7 && _lensTypes.TryGetValue(Key(8, model), out name))
             return $"{name} ? ({series} {model})";
 
         // The FA and DFA lenses of the 645D are sometimes confused
