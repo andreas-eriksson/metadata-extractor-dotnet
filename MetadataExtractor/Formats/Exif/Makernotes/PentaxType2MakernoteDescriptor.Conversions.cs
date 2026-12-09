@@ -66,7 +66,7 @@ public sealed partial class PentaxType2MakernoteDescriptor
 
     private static readonly Dictionary<int, string> _offOn = new() { [0] = "Off", [1] = "On" };
 
-    private static string F(double value, string format) => value.ToString(format, CultureInfo.InvariantCulture);
+    private static string F(double value, string format) => PentaxBinary.Fixed(value, format.Length - 2);
 
     private static string Join(IEnumerable<string> values, string separator = " ") => string.Join(separator, values);
 

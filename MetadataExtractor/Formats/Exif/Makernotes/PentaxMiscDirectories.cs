@@ -116,7 +116,7 @@ public sealed class PentaxSRInfoDescriptor(PentaxSRInfoDirectory directory)
             return null;
 
         var seconds = value / 60.0;
-        return seconds.ToString("0.00", CultureInfo.InvariantCulture) + " s" + (seconds > 254.5 / 60 ? " or longer" : "");
+        return PentaxBinary.Fixed(seconds, 2) + " s" + (seconds > 254.5 / 60 ? " or longer" : "");
     }
 
     public string? GetSRFocalLengthDescription()
@@ -921,7 +921,7 @@ public sealed class PentaxTempInfoDescriptor(PentaxTempInfoDirectory directory)
     public string? GetTenthsDescription(int tagType)
     {
         return Directory.TryGetInt32(tagType, out var value)
-            ? (value / 10.0).ToString("0.0", CultureInfo.InvariantCulture) + " C"
+            ? PentaxBinary.Fixed(value / 10.0, 1) + " C"
             : null;
     }
 

@@ -313,14 +313,14 @@ public sealed class PentaxLensDataDescriptor(PentaxLensDataDirectory directory)
     {
         // The two lowest bits are an exponent, the others a mantissa
         return Directory.TryGetInt32(PentaxLensDataDirectory.TagLensFocalLength, out var value)
-            ? (10.0 * (value >> 2) * Math.Pow(4, (value & 0x03) - 2)).ToString("0.0", CultureInfo.InvariantCulture) + " mm"
+            ? PentaxBinary.Fixed(10.0 * (value >> 2) * Math.Pow(4, (value & 0x03) - 2), 1) + " mm"
             : null;
     }
 
     public string? GetNominalMaxApertureDescription()
     {
         return Directory.TryGetInt32(PentaxLensDataDirectory.TagNominalMaxAperture, out var value)
-            ? Math.Pow(2, value / 4.0).ToString("0.0", CultureInfo.InvariantCulture)
+            ? PentaxBinary.Fixed(Math.Pow(2, value / 4.0), 1)
             : null;
     }
 
@@ -334,7 +334,7 @@ public sealed class PentaxLensDataDescriptor(PentaxLensDataDirectory directory)
     public string? GetMaxApertureDescription()
     {
         return Directory.TryGetInt32(PentaxLensDataDirectory.TagMaxAperture, out var value)
-            ? Math.Pow(2, (value - 1) / 32.0).ToString("0.0", CultureInfo.InvariantCulture)
+            ? PentaxBinary.Fixed(Math.Pow(2, (value - 1) / 32.0), 1)
             : null;
     }
 }

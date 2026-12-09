@@ -389,7 +389,7 @@ public sealed class PentaxCameraSettingsDescriptor(PentaxCameraSettingsDirectory
     public string? GetAvApertureSettingDescription()
     {
         return Directory.TryGetInt32(PentaxCameraSettingsDirectory.TagAvApertureSetting, out var value)
-            ? Math.Pow(2, PentaxEv(value - 68) / 2).ToString("0.0", CultureInfo.InvariantCulture)
+            ? PentaxBinary.Fixed(Math.Pow(2, PentaxEv(value - 68) / 2), 1)
             : null;
     }
 

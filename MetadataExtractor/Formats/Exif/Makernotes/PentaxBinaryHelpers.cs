@@ -69,9 +69,13 @@ internal static class PentaxBinary
         if (seconds is < 0.25001 and > 0)
             return FormattableString.Invariant($"1/{(int)(0.5 + 1 / seconds)}");
 
-        var text = seconds.ToString("0.0", CultureInfo.InvariantCulture);
+        var text = Fixed(seconds, 1);
         return text.EndsWith(".0", StringComparison.Ordinal) ? text.Substring(0, text.Length - 2) : text;
     }
+
+    /// <summary>Formats a number with a fixed number of decimals like C printf does, rounding exact halves to even.</summary>
+    public static string Fixed(double value, int decimals)
+        => Math.Round(value, decimals, MidpointRounding.ToEven).ToString("F" + decimals.ToString(CultureInfo.InvariantCulture), CultureInfo.InvariantCulture);
 
     public static string FormatNumber(double value) => value.ToString(CultureInfo.InvariantCulture);
 
