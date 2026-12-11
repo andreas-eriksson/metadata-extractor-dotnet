@@ -11,6 +11,7 @@ using MetadataExtractor.Formats.Gif;
 using MetadataExtractor.Formats.Heif;
 using MetadataExtractor.Formats.Ico;
 using MetadataExtractor.Formats.Jpeg;
+using MetadataExtractor.Formats.Jxl;
 using MetadataExtractor.Formats.Mpeg;
 using MetadataExtractor.Formats.Netpbm;
 using MetadataExtractor.Formats.Pcx;
@@ -89,6 +90,7 @@ public static class ImageMetadataReader
             FileType.Heif      => HeifMetadataReader.ReadMetadata(stream),
             FileType.Ico       => IcoMetadataReader.ReadMetadata(stream),
             FileType.Jpeg      => JpegMetadataReader.ReadMetadata(stream),
+            FileType.Jxl       => JxlMetadataReader.ReadMetadata(stream),
             FileType.Kdc       => TiffMetadataReader.ReadMetadata(stream),
             FileType.Mkv       => EbmlMetadataReader.ReadMetadata(stream),
             FileType.Mp3       => Mp3MetadataReader.ReadMetadata(stream),

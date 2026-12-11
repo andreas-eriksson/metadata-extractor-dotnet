@@ -534,3 +534,12 @@ const MetadataExtractor.Formats.Asf.AsfDirectory.TagImageWidth = 6 -> int
 const MetadataExtractor.Formats.Asf.AsfDirectory.TagTitle = 2 -> int
 override MetadataExtractor.Formats.Asf.AsfDirectory.Name.get -> string!
 static MetadataExtractor.Formats.Asf.AsfMetadataReader.ReadMetadata(System.IO.Stream! stream) -> System.Collections.Generic.IReadOnlyList<MetadataExtractor.Directory!>!
+MetadataExtractor.Formats.Jxl.JxlDirectory
+MetadataExtractor.Formats.Jxl.JxlDirectory.JxlDirectory() -> void
+MetadataExtractor.Formats.Jxl.JxlMetadataReader
+MetadataExtractor.Util.FileType.Jxl = 40 -> MetadataExtractor.Util.FileType
+const MetadataExtractor.Formats.Jxl.JxlDirectory.TagImageHeight = 2 -> int
+const MetadataExtractor.Formats.Jxl.JxlDirectory.TagImageWidth = 1 -> int
+const MetadataExtractor.Formats.Jxl.JxlDirectory.TagOrientation = 3 -> int
+override MetadataExtractor.Formats.Jxl.JxlDirectory.Name.get -> string!
+static MetadataExtractor.Formats.Jxl.JxlMetadataReader.ReadMetadata(System.IO.Stream! stream) -> System.Collections.Generic.IReadOnlyList<MetadataExtractor.Directory!>!
