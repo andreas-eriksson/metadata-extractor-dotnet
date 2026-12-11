@@ -535,3 +535,12 @@ const MetadataExtractor.Formats.Asf.AsfDirectory.TagImageWidth = 6 -> int
 const MetadataExtractor.Formats.Asf.AsfDirectory.TagTitle = 2 -> int
 override MetadataExtractor.Formats.Asf.AsfDirectory.Name.get -> string!
 static MetadataExtractor.Formats.Asf.AsfMetadataReader.ReadMetadata(System.IO.Stream! stream) -> System.Collections.Generic.IReadOnlyList<MetadataExtractor.Directory!>!
+MetadataExtractor.Formats.Jpeg2000.Jpeg2000Directory
+MetadataExtractor.Formats.Jpeg2000.Jpeg2000Directory.Jpeg2000Directory() -> void
+MetadataExtractor.Formats.Jpeg2000.Jpeg2000MetadataReader
+MetadataExtractor.Util.FileType.Jp2 = 40 -> MetadataExtractor.Util.FileType
+const MetadataExtractor.Formats.Jpeg2000.Jpeg2000Directory.TagComment = 3 -> int
+const MetadataExtractor.Formats.Jpeg2000.Jpeg2000Directory.TagImageHeight = 2 -> int
+const MetadataExtractor.Formats.Jpeg2000.Jpeg2000Directory.TagImageWidth = 1 -> int
+override MetadataExtractor.Formats.Jpeg2000.Jpeg2000Directory.Name.get -> string!
+static MetadataExtractor.Formats.Jpeg2000.Jpeg2000MetadataReader.ReadMetadata(System.IO.Stream! stream) -> System.Collections.Generic.IReadOnlyList<MetadataExtractor.Directory!>!
