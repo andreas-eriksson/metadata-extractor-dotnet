@@ -18,6 +18,7 @@ using MetadataExtractor.Formats.Photoshop;
 using MetadataExtractor.Formats.Png;
 using MetadataExtractor.Formats.QuickTime;
 using MetadataExtractor.Formats.Raf;
+using MetadataExtractor.Formats.RealMedia;
 using MetadataExtractor.Formats.Tga;
 using MetadataExtractor.Formats.Tiff;
 using MetadataExtractor.Formats.Wav;
@@ -102,6 +103,7 @@ public static class ImageMetadataReader
             FileType.Psd       => PsdMetadataReader.ReadMetadata(stream),
             FileType.QuickTime => QuickTimeMetadataReader.ReadMetadata(stream),
             FileType.Raf       => RafMetadataReader.ReadMetadata(stream),
+            FileType.RealMedia => RealMediaMetadataReader.ReadMetadata(stream),
             FileType.Rw2       => TiffMetadataReader.ReadMetadata(stream),
             FileType.Srw       => TiffMetadataReader.ReadMetadata(stream),
             FileType.Tga       => TgaMetadataReader.ReadMetadata(stream),

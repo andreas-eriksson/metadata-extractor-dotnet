@@ -123,7 +123,10 @@ public enum FileType
     WebM = 38,
 
     /// <summary>Advanced Systems Format (WMV, WMA).</summary>
-    Asf = 39
+    Asf = 39,
+
+    /// <summary>RealMedia.</summary>
+    RealMedia = 40
 }
 
 public static class FileTypeExtensions
@@ -169,7 +172,8 @@ public static class FileTypeExtensions
         "EBML",
         "MKV",
         "WebM",
-        "ASF"
+        "ASF",
+        "RM"
     ];
 
     private static readonly string[] _longNames =
@@ -213,7 +217,8 @@ public static class FileTypeExtensions
         "Extensible Binary Meta Language",
         "Matroska Container",
         "WebM Container",
-        "Advanced Systems Format"
+        "Advanced Systems Format",
+        "RealMedia"
     ];
 
     private static readonly string?[] _mimeTypes =
@@ -257,7 +262,8 @@ public static class FileTypeExtensions
         null,
         "video/x-matroska",
         "video/webm",
-        "video/x-ms-asf"
+        "video/x-ms-asf",
+        "application/vnd.rn-realmedia"
     ];
 
     private static readonly string[]?[] _extensions =
@@ -301,7 +307,8 @@ public static class FileTypeExtensions
         null,
         ["mkv", "mka", "mks", "mk3d"],
         ["webm"],
-        ["asf", "wmv", "wma"]
+        ["asf", "wmv", "wma"],
+        ["rm", "rmvb", "ra"]
     ];
 
     public static string GetName(this FileType fileType)

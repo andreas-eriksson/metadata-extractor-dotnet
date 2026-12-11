@@ -534,3 +534,13 @@ const MetadataExtractor.Formats.Asf.AsfDirectory.TagImageWidth = 6 -> int
 const MetadataExtractor.Formats.Asf.AsfDirectory.TagTitle = 2 -> int
 override MetadataExtractor.Formats.Asf.AsfDirectory.Name.get -> string!
 static MetadataExtractor.Formats.Asf.AsfMetadataReader.ReadMetadata(System.IO.Stream! stream) -> System.Collections.Generic.IReadOnlyList<MetadataExtractor.Directory!>!
+MetadataExtractor.Formats.RealMedia.RealMediaDirectory
+MetadataExtractor.Formats.RealMedia.RealMediaDirectory.RealMediaDirectory() -> void
+MetadataExtractor.Formats.RealMedia.RealMediaMetadataReader
+MetadataExtractor.Util.FileType.RealMedia = 40 -> MetadataExtractor.Util.FileType
+const MetadataExtractor.Formats.RealMedia.RealMediaDirectory.TagAuthor = 2 -> int
+const MetadataExtractor.Formats.RealMedia.RealMediaDirectory.TagComment = 4 -> int
+const MetadataExtractor.Formats.RealMedia.RealMediaDirectory.TagCopyright = 3 -> int
+const MetadataExtractor.Formats.RealMedia.RealMediaDirectory.TagTitle = 1 -> int
+override MetadataExtractor.Formats.RealMedia.RealMediaDirectory.Name.get -> string!
+static MetadataExtractor.Formats.RealMedia.RealMediaMetadataReader.ReadMetadata(System.IO.Stream! stream) -> System.Collections.Generic.IReadOnlyList<MetadataExtractor.Directory!>!
