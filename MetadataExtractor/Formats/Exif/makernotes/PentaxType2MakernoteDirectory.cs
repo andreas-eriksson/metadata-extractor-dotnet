@@ -16,6 +16,8 @@ public class PentaxType2MakernoteDirectory : Directory
     public const int TagPreviewImageSize           = 0x0002;
     public const int TagPreviewImageLength         = 0x0003;
     public const int TagPreviewImageStart          = 0x0004;
+    /// <summary>A synthetic tag holding the bytes of the preview image that <see cref="TagPreviewImageStart"/> and <see cref="TagPreviewImageLength"/> point to.</summary>
+    public const int TagPreviewImage               = 0x10004;
     public const int TagPentaxModelId              = 0x0005;
     public const int TagDate                       = 0x0006;
     public const int TagTime                       = 0x0007;
@@ -180,6 +182,7 @@ public class PentaxType2MakernoteDirectory : Directory
         { TagPreviewImageSize, "PreviewImageSize" },
         { TagPreviewImageLength, "PreviewImageLength" },
         { TagPreviewImageStart, "PreviewImageStart" },
+        { TagPreviewImage, "PreviewImage" },
         { TagPentaxModelId, "PentaxModelId" },
         { TagDate, "Date" },
         { TagTime, "Time" },

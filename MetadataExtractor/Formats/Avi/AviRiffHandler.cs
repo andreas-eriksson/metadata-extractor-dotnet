@@ -137,7 +137,7 @@ public sealed class AviRiffHandler : IRiffHandler
             case "hymn":
             case "mknt":
             {
-                // A Pentax maker note, with the IFD at offset 10 and offsets relative to the IFD
+                // A Pentax maker note, with the IFD at offset 10 and offsets relative to the start of the chunk
                 var aviDirectory = GetOrCreateAviDirectory();
                 var count = _directories.Count;
                 var handler = new ExifTiffHandler(_directories, exifStartOffset: 0);

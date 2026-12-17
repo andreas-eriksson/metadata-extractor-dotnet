@@ -202,7 +202,7 @@ public sealed partial class PentaxType2MakernoteDescriptor
     }
 
     private string? GetColorTemperatureDescription()
-        => Directory.TryGetInt32(TagColorTemperature, out var raw) ? (53190 - raw).ToString(CultureInfo.InvariantCulture) : null;
+        => Directory.TryGetInt32(TagColorTemperature, out var raw) && raw != 0 ? (53190 - raw).ToString(CultureInfo.InvariantCulture) : null;
 
     private string? GetColorTempDescription(int tagType)
     {

@@ -860,6 +860,7 @@ public class ExifTiffHandler : DirectoryTiffHandler
             // Offsets are relative to the start of the makernote.
             PushDirectory(new PentaxType2MakernoteDirectory { Make = GetMake(), Model = GetModel() });
             TiffReader.ProcessIfd(this, context.WithByteOrder(pentaxIsMotorola).WithShiftedBaseOffset(makernoteOffset), ifdOffset: 10);
+            AddPentaxPreviewImage(context.Reader);
         }
         else if (headerBytes.StartsWith("AOC\0"u8) && headerBytes.Length >= 6 && !IsAsahiOptioRs())
         {
@@ -869,6 +870,7 @@ public class ExifTiffHandler : DirectoryTiffHandler
             // Offsets are relative to the start of the TIFF header.
             PushDirectory(new PentaxType2MakernoteDirectory { Make = GetMake(), Model = GetModel() });
             TiffReader.ProcessIfd(this, context.WithByteOrder(aocIsMotorola), ifdOffset: makernoteOffset + 6);
+            AddPentaxPreviewImage(context.Reader);
         }
         else if (headerBytes.StartsWith("AOC\0"u8))
         {
@@ -1014,7 +1016,7 @@ public class ExifTiffHandler : DirectoryTiffHandler
 
     /// <summary>
     /// Reads the Pentax maker note of an AVI file ("hymn" or "mknt" chunk). The IFD starts at offset 10 of the chunk, and
-    /// unlike the maker note of an Exif segment, offsets are relative to the start of the IFD. The header is not required, and
+    /// unlike the maker note of an Exif segment, offsets are relative to the start of the chunk. The header is not required, and
     /// the byte order is taken from it if present, or guessed (the K-70 is little-endian, the K-x big-endian).
     /// </summary>
     internal bool TryProcessPentaxAviMakernote(in TiffReaderContext context, int byteCount)
@@ -1030,8 +1032,25 @@ public class ExifTiffHandler : DirectoryTiffHandler
         var isMotorola = TryGetPentaxByteOrder(header, 8) ?? GuessPentaxByteOrder(context.Reader, ifdStart);
 
         PushDirectory(new PentaxType2MakernoteDirectory { Make = GetMake(), Model = GetModel() });
-        TiffReader.ProcessIfd(this, context.WithByteOrder(isMotorola).WithShiftedBaseOffset(ifdStart), ifdOffset: 0);
+        TiffReader.ProcessIfd(this, context.WithByteOrder(isMotorola), ifdOffset: ifdStart);
+        AddPentaxPreviewImage(context.Reader);
         return true;
+    }
+
+    /// <summary>
+    /// Adds the preview image that the last Pentax maker note points to. Like ExifTool, the offset is relative to the base of the
+    /// containing TIFF structure (or AVI chunk), not to the maker note.
+    /// </summary>
+    private void AddPentaxPreviewImage(IndexedReader reader)
+    {
+        var directory = Directories.OfType<PentaxType2MakernoteDirectory>().LastOrDefault();
+        if (directory is null
+            || !directory.TryGetInt64(PentaxType2MakernoteDirectory.TagPreviewImageStart, out var start)
+            || !directory.TryGetInt64(PentaxType2MakernoteDirectory.TagPreviewImageLength, out var length)
+            || length <= 0 || start < 0 || start > reader.Length - length)
+            return;
+
+        directory.Set(PentaxType2MakernoteDirectory.TagPreviewImage, reader.GetBytes((int)start, (int)length));
     }
 
     private string? GetMake() => Directories.OfType<ExifIfd0Directory>().FirstOrDefault()?.GetString(ExifDirectoryBase.TagMake);

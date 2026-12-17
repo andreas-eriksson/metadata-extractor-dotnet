@@ -139,8 +139,8 @@ public sealed class PentaxMakernoteRoutingTest
     [CombinatorialData]
     public void ReadsPentaxNoteOfAviFiles(bool bigEndian, [CombinatorialValues("hymn", "mknt")] string chunk, [CombinatorialValues("hydt", "pntx")] string list, bool withHeader)
     {
-        // The note is the block of the DNG private data, but with offsets relative to the IFD at offset 10
-        var note = BuildDng(bigEndian, "PENTAX ", offsetBias: 10).Skip(8 + 2 + 12 + 4).ToArray();
+        // The note is the block of the DNG private data, but with the IFD at offset 10 and offsets relative to the start of the chunk
+        var note = BuildDng(bigEndian, "PENTAX ", offsetBias: 0).Skip(8 + 2 + 12 + 4).ToArray();
         if (!withHeader)
             note = [.. new byte[10], .. note.Skip(10)];
         var directories = Avi.AviMetadataReader.ReadMetadata(new MemoryStream(BuildAvi(list, chunk, note)));

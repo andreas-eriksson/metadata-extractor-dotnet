@@ -37,7 +37,7 @@ public sealed class PentaxAEInfoDirectory : Directory
         { TagAEAperture, "AE Aperture" },
         { TagAEIso, "AE ISO" },
         { TagAEXv, "AE Xv" },
-        { TagAEBXv, "AE BXv" },
+        { TagAEBXv, "AEB Xv" },
         { TagAEMinExposureTime, "AE Min Exposure Time" },
         { TagAEProgramMode, "AE Program Mode" },
         { TagAEApertureSteps, "AE Aperture Steps" },

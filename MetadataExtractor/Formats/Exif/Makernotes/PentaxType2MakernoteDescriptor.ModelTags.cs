@@ -30,8 +30,9 @@ public sealed partial class PentaxType2MakernoteDescriptor
 
     private int[]? GetValues(int tagType)
     {
+        // GetInt32Array treats an array of unsigned bytes as signed, because a byte[] is also an sbyte[] at run time
         if (Directory.GetInt32Array(tagType) is { Length: > 0 } values)
-            return values;
+            return Directory.GetObject(tagType)?.GetType() == typeof(byte[]) ? values.Select(v => v & 0xff).ToArray() : values;
         return Directory.TryGetInt32(tagType, out var single) ? [single] : null;
     }
 

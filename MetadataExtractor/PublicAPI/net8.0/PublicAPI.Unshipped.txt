@@ -1026,3 +1026,4 @@ override MetadataExtractor.Formats.Exif.Makernotes.PentaxTimeInfoDirectory.Name.
 override MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDescriptor.GetDescription(int tagType) -> string?
 override MetadataExtractor.Formats.Exif.Makernotes.PentaxWBLevelsDirectory.Name.get -> string!
 static MetadataExtractor.Formats.Exif.Makernotes.PentaxFaceInfoK3IIIDirectory.GetFaceTag(char set, int face, int part) -> int
+const MetadataExtractor.Formats.Exif.Makernotes.PentaxType2MakernoteDirectory.TagPreviewImage = 65540 -> int
